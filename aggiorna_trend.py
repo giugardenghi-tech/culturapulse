@@ -65,7 +65,7 @@ def nome_locale(elemento):
 
 
 def leggi_feed(url, massimo=12):
-    """Restituisce i titoli di un feed RSS o Atom."""
+    """Restituisce le coppie (titolo, indirizzo) di un feed RSS o Atom."""
     richiesta = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(richiesta, timeout=30) as risposta:
         radice = ET.fromstring(risposta.read())
@@ -73,24 +73,32 @@ def leggi_feed(url, massimo=12):
     for voce in radice.iter():
         if nome_locale(voce) not in ("item", "entry"):
             continue
-        titolo, contesto = "", []
+        titolo, contesto, link, link_notizia = "", [], "", ""
         for figlio in voce.iter():
             testo = (figlio.text or "").strip()
             if nome_locale(figlio) == "title" and testo and not titolo:
                 titolo = testo
             elif nome_locale(figlio) == "news_item_title" and testo:
                 contesto.append(testo)  # spiega il perché di una ricerca su Trends
+            elif nome_locale(figlio) == "news_item_url" and testo and not link_notizia:
+                link_notizia = testo
+            elif nome_locale(figlio) == "link" and not link:
+                if figlio.get("rel", "alternate") == "alternate":
+                    link = figlio.get("href") or testo
         if titolo:
             if contesto:
                 titolo += " (" + "; ".join(contesto[:2]) + ")"
-            titoli.append(titolo[:300])
+            indirizzo = link_notizia or link
+            if not indirizzo.startswith(("https://", "http://")):
+                indirizzo = ""
+            titoli.append((titolo[:300], indirizzo))
         if len(titoli) >= massimo:
             break
     return titoli
 
 
 def raccogli():
-    segnali, stato = [], []
+    segnali, stato, articoli = [], [], []
     for fronte, nome, url in FONTI:
         try:
             titoli = leggi_feed(url)
@@ -99,8 +107,10 @@ def raccogli():
             titoli = []
         print(f"[{len(titoli):>2} titoli] {nome}")
         stato.append({"nome": nome, "fronte": fronte, "titoli": len(titoli)})
-        segnali += [f"[{fronte} | {nome}] {t}" for t in titoli]
-    return segnali, stato
+        segnali += [f"[{fronte} | {nome}] {t}" for t, _ in titoli]
+        articoli += [{"fronte": fronte, "fonte": nome, "titolo": t, "url": u}
+                     for t, u in [v for v in titoli if v[1]][:5]]
+    return segnali, stato, articoli
 
 
 def leggi_diario():
@@ -234,7 +244,7 @@ def main():
     if not chiave:
         sys.exit("Manca GEMINI_API_KEY")
 
-    segnali, stato = raccogli()
+    segnali, stato, articoli = raccogli()
     if len(segnali) < 10:
         sys.exit("Troppo pochi segnali: trends.json resta invariato")
 
@@ -257,6 +267,7 @@ def main():
         "polso_piattaforme": dati["polso_piattaforme"],
         "spunti_virali": dati["spunti_virali"],
         "fonti": stato,
+        "articoli": articoli,
         "modello": modello,
         "errori_modello": errori,
     }

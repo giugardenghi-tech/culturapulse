@@ -46,6 +46,18 @@
     opacity:0; transform:translate(-50%,12px); transition:opacity .3s, transform .3s; pointer-events:none; z-index:60; }
   #toast.visibile { opacity:1; transform:translate(-50%,0); }
 
+  .pulsazione { position:absolute; inset:0 0 auto; width:100%; height:60px; fill:none; stroke:#C2410C; stroke-width:1.5; opacity:.55; }
+  .pulsazione path { stroke-dasharray:28 72; animation:batti 4s linear infinite; }
+  .scaffale { position:relative; display:flex; align-items:flex-end; justify-content:center; gap:4px; height:222px; padding:0 6px; border-bottom:8px solid #C9B79C; border-radius:4px; }
+  .dorso { flex:1 1 0; max-width:64px; height:var(--altezza); background:var(--colore); color:#FFF8EC; border-radius:6px 6px 2px 2px; padding:10px 0; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; transform-origin:bottom; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+    box-shadow:inset 3px 0 0 rgba(255,255,255,.14), inset -3px 0 0 rgba(0,0,0,.18); animation:sali .6s var(--ritardo) backwards; }
+  .dorso::before, .dorso::after { content:""; position:absolute; left:4px; right:4px; height:2px; background:rgba(255,236,200,.55); }
+  .dorso { position:relative; } .dorso::before { top:7px; } .dorso::after { bottom:7px; }
+  .dorso span { writing-mode:vertical-rl; transform:rotate(180deg); font-family:Fraunces,Georgia,serif; font-size:.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-height:100%; }
+  .dorso:hover, .dorso:focus-visible { transform:translateY(-14px) rotate(-2deg); box-shadow:0 16px 24px -10px rgba(28,25,23,.45); }
+  .dorso:active { transform:translateY(-20px); }
+  @keyframes batti { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
   .entra { animation:sali .4s ease; }
   .rimbalzo { animation:rimbalzo .45s ease; }
   .copiato { background:#3F6212 !important; animation:rimbalzo .45s ease; }
@@ -67,7 +79,16 @@
 <main class="max-w-5xl mx-auto px-4">
   <p id="avviso" class="mt-4 text-sm rounded-2xl bg-amber-100 text-amber-900 px-4 py-2.5" hidden></p>
 
-  <section class="mt-7" aria-label="Radar piattaforme">
+  <section class="mt-7" aria-label="Lo scaffale di oggi">
+    <h2 class="text-2xl font-medium tracking-tight">Lo scaffale di oggi</h2>
+    <p class="text-sm text-stone-500">Otto idee, otto dorsi. Toccane uno.</p>
+    <div class="relative mt-3">
+      <svg class="pulsazione" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 34H110L126 34L138 10L154 52L168 22L178 34H250L262 24L274 34H400"/></svg>
+      <div id="scaffale" class="scaffale"></div>
+    </div>
+  </section>
+
+  <section class="mt-9" aria-label="Radar piattaforme">
     <h2 class="text-2xl font-medium tracking-tight mb-3">Il radar di oggi</h2>
     <div id="tab" role="tablist" class="grid grid-cols-4 gap-2"></div>
     <div id="pannello" role="tabpanel" class="mt-3 bg-white border border-filo rounded-[1.75rem] p-5 sm:p-7 shadow-sm"></div>
@@ -361,12 +382,50 @@ function disegnaModale() {
     <blockquote class="mt-5 border-l-[3px] border-terracotta pl-4 font-titoli text-xl leading-snug">${esc(s.gancio_visivo_e_verbale)}</blockquote>
     <div class="mt-5 space-y-3">
       ${sezione('Perché funziona', s.perche_funziona, 'check-circle-2', 'bg-salvia/10 [&>h4]:text-salvia')}
-      ${sezione('Cosa evitare', s.cosa_evitare, 'x-circle', 'bg-red-50 [&>h4]:text-red-700')}
       ${sezione("L'Angolo Originale", s.angolo_originale, 'sparkles', 'border border-filo')}
       ${sezione('CTA per i commenti', s.cta_commenti, 'message-circle', 'border border-filo')}
     </div>`;
+  const q = encodeURIComponent(CERCA_ESEMPI[s.tematica] || 'booktok italia');
+  $('dettaglio').innerHTML += `<section class="mt-5 text-sm"><h4 class="font-bold">Esempi in diretta sul tema</h4>
+    <p class="text-xs text-stone-500 mb-2">Sono ricerche aperte, non video scelti o verificati dall'app.</p><div class="space-y-2">
+    ${linkEsterno('Cerca su TikTok', 'https://www.tiktok.com/search?q=' + q)}
+    ${linkEsterno('Cerca su YouTube Shorts', 'https://www.youtube.com/results?search_query=' + q + '%20shorts')}
+    ${linkEsterno('Sfoglia #bookstagramitalia', 'https://www.instagram.com/explore/tags/bookstagramitalia/')}
+    </div></section>`;
   $('azioni-modale').innerHTML = `<button data-copia="${esc(s.id)}" class="${BOTTONE} flex-1 bg-inchiostro text-white hover:bg-terracotta">${icona('copy')}<span>Copia Copione</span></button>${bottoneSalva(s)}`;
   icone();
+}
+
+// Pagine da consultare a mano: si aprono in una nuova scheda
+const gnews = q => 'https://news.google.com/search?q=' + encodeURIComponent(q) + '&hl=it&gl=IT&ceid=IT:it';
+const PAGINE = {
+  instagram: [['Instagram: #bookstagramitalia', 'https://www.instagram.com/explore/tags/bookstagramitalia/'], ['Social Media Today', 'https://www.socialmediatoday.com/'], ['Notizie su Instagram Reels', gnews('Instagram Reels')]],
+  tiktok: [['TikTok: #booktokitalia', 'https://www.tiktok.com/tag/booktokitalia'], ['TikTok: cerca "booktok italia"', 'https://www.tiktok.com/search?q=booktok%20italia'], ['Notizie su BookTok', gnews('BookTok')]],
+  reddit: [['r/Libri (può chiedere l\'accesso)', 'https://www.reddit.com/r/Libri/top/?t=week'], ['r/books (può chiedere l\'accesso)', 'https://www.reddit.com/r/books/top/?t=week']],
+  google_trends: [['Google Trends Italia', 'https://trends.google.com/trending?geo=IT'], ['Ricerche su "libri"', 'https://trends.google.com/trends/explore?geo=IT&q=libri'], ['Il Libraio', 'https://www.illibraio.it/']]
+};
+const linkEsterno = (testo, url, sotto = '') => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="flex items-start justify-between gap-3 rounded-xl border border-filo px-3 py-2.5 transition-all duration-300 hover:border-terracotta hover:bg-carta"><span>${esc(testo)}${sotto ? `<span class="block text-xs text-stone-500">${esc(sotto)}</span>` : ''}</span>${icona('arrow-up-right', 'w-4 h-4 mt-0.5 text-terracotta')}</a>`;
+
+function tendina(chiave) {
+  const fronti = chiave === 'google_trends' ? [chiave, 'editoria'] : [chiave];
+  const letti = (dati.articoli || []).filter(a => fronti.includes(a.fronte) && /^https?:\/\//.test(a.url));
+  const blocco = (titolo, righe) => `<details class="mt-3 rounded-2xl border border-filo bg-[#FFFDF9]"><summary class="cursor-pointer px-4 py-3 text-sm font-semibold">${titolo}</summary><div class="space-y-2 px-3 pb-3 text-sm">${righe}</div></details>`;
+  return `<div class="mt-5">
+    ${blocco('Guarda cosa gira adesso', PAGINE[chiave].map(([t, u]) => linkEsterno(t, u)).join(''))}
+    ${blocco(`Articoli letti dall'app (${letti.length})`, letti.map(a => linkEsterno(a.titolo, a.url, a.fonte)).join('') || '<p class="px-1 text-stone-500">Compariranno dal prossimo aggiornamento automatico, se la fonte risponde.</p>')}
+  </div>`;
+}
+
+const CERCA_ESEMPI = {
+  "Narrativa & Romanzi": 'booktok romanzi', "Dietro le quinte Editoria": 'dietro le quinte casa editrice libri',
+  "Saggistica & Attualità": 'booktok saggistica', "Classici Riletti": 'booktok classici', "Storytelling Personale": 'booktok la mia storia di lettrice'
+};
+
+// Lo scaffale: ogni dorso è una delle schede di oggi
+function disegnaScaffale() {
+  const colori = ['#C2410C', '#3F6212', '#1C1917', '#9A6B3F', '#7C2D12', '#4D5B48', '#B45309', '#57534E'];
+  $('scaffale').innerHTML = dati.spunti_virali.map((s, i) =>
+    `<button data-apri="${esc(s.id)}" class="dorso" style="--colore:${colori[i % 8]};--altezza:${[168, 148, 182, 156, 174, 142, 164, 152][i % 8]}px;--ritardo:${i * 70}ms" aria-label="${esc(s.titolo_format)}" title="${esc(s.titolo_format)}"><span>${esc(s.titolo_format)}</span></button>`).join('');
 }
 
 function disegnaRadar() {
@@ -379,10 +438,9 @@ function disegnaRadar() {
   $('pannello').setAttribute('aria-labelledby', 'tab-' + canale);
   $('pannello').innerHTML = `<div class="entra">
     <p class="font-titoli text-xl sm:text-2xl leading-snug">${esc(p.stato_trend)}</p>
-    <div class="grid md:grid-cols-2 gap-5 mt-5 text-sm leading-relaxed">
-      <div><h3 class="font-testo text-sm font-bold text-salvia mb-2">Cosa va</h3><ul class="space-y-2">${lista(p.cosa_va, 'plus', 'text-salvia')}</ul></div>
-      <div><h3 class="font-testo text-sm font-bold text-terracotta mb-2">Cosa evitare</h3><ul class="space-y-2">${lista(p.cosa_non_va, 'minus', 'text-terracotta')}</ul></div>
-    </div></div>`;
+    <h3 class="font-testo text-sm font-bold text-salvia mt-5 mb-2">Cosa va</h3>
+    <ul class="space-y-2 text-sm leading-relaxed">${lista(p.cosa_va, 'plus', 'text-salvia')}</ul>
+    ${tendina(canale)}</div>`;
   $('fonti').innerHTML = (dati.fonti || []).map(f => `<li>${esc(f.nome)}: ${f.titoli ? esc(f.titoli) + ' titoli' : 'non ha risposto'}</li>`).join('')
     || '<li>Scheda iniziale compilata a mano il 25/12/2026.</li>';
   icone();
@@ -505,7 +563,7 @@ async function avvia() {
   const quando = new Date(dati.last_updated);
   $('data').textContent = 'Aggiornato ' + quando.toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   if (Date.now() - quando > 48 * 3600e3 && $('avviso').hidden) avvisa('I dati hanno più di due giorni: controlla l\'automazione su GitHub.');
-  disegnaRadar(); salva(); disegnaSchede();
+  disegnaScaffale(); disegnaRadar(); salva(); disegnaSchede();
 }
 avvia();
 </script>
