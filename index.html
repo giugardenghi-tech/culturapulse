@@ -3,76 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#F9F6F0">
 <meta name="robots" content="noindex">
 <title>CulturaPulse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
   if (window.tailwind) tailwind.config = { theme: { extend: {
-    colors: { carta: '#FAF8F5', carbone: '#18181B', terracotta: '#C2410C', bosco: '#15803D' },
+    colors: { carta: '#F9F6F0', filo: '#E7E2D8', inchiostro: '#1C1917', terracotta: '#C2410C', salvia: '#3F6212' },
     fontFamily: { titoli: ['Fraunces', 'Georgia', 'serif'], testo: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
   } } };
 </script>
 <style>
-  body { background:#FAF8F5; color:#18181B; font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  /* grana di carta: solo CSS, nessuna immagine */
+  body { background-color:#F9F6F0; color:#1C1917; font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background-image:radial-gradient(rgba(28,25,23,.07) .6px, transparent .7px), radial-gradient(rgba(194,65,12,.05) .5px, transparent .6px);
+    background-size:14px 14px, 23px 23px; }
   h1,h2,h3 { font-family:Fraunces,Georgia,serif; }
+  h3.font-testo { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
   .scorri { scrollbar-width:none; } .scorri::-webkit-scrollbar { display:none; }
   [hidden] { display:none !important; }
-  button:focus-visible, input:focus-visible { outline:2px solid #C2410C; outline-offset:2px; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline:2px solid #C2410C; outline-offset:2px; }
+
+  .carta { background:#fff; border:1px solid #E7E2D8; box-shadow:0 1px 2px rgba(28,25,23,.05); transition:all .3s ease; }
+  @media (hover:hover) { .carta:hover { transform:translateY(-4px); box-shadow:0 24px 48px -16px rgba(28,25,23,.16); } }
+
+  dialog { border:0; padding:0; background:#FFFDF9; color:#1C1917; overscroll-behavior:contain; }
+  dialog::backdrop { background:rgba(28,25,23,.45); backdrop-filter:blur(3px); animation:sfuma .3s ease; }
+  dialog[open] { animation:sali .38s cubic-bezier(.22,1,.36,1); }
+  /* sul telefono si apre dal basso, su schermi larghi al centro */
+  #modale, #cassetto { width:100%; max-width:100%; max-height:90dvh; margin:auto 0 0; border-radius:1.75rem 1.75rem 0 0; }
+  @media (min-width:640px) {
+    #modale { max-width:38rem; margin:auto; border-radius:1.75rem; max-height:86vh; }
+    #cassetto { max-width:28rem; height:100dvh; max-height:100dvh; margin:0 0 0 auto; border-radius:1.75rem 0 0 1.75rem; }
+  }
+
+  #toast { position:fixed; inset:auto auto 6rem 50%; margin:0; border:0; background:#1C1917; color:#fff; white-space:nowrap;
+    border-radius:999px; padding:.75rem 1.25rem; font-size:.875rem; font-weight:600; box-shadow:0 12px 32px rgba(0,0,0,.25);
+    opacity:0; transform:translate(-50%,12px); transition:opacity .3s, transform .3s; pointer-events:none; z-index:60; }
+  #toast.visibile { opacity:1; transform:translate(-50%,0); }
+
+  .entra { animation:sali .4s ease; }
+  .rimbalzo { animation:rimbalzo .45s ease; }
+  .copiato { background:#3F6212 !important; animation:rimbalzo .45s ease; }
+  @keyframes sali { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  @keyframes sfuma { from { opacity:0; } to { opacity:1; } }
+  @keyframes rimbalzo { 40% { transform:scale(1.12); } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
-<body class="antialiased pb-28">
+<body class="antialiased pb-32">
 
-<header class="max-w-5xl mx-auto px-4 pt-6">
-  <h1 class="text-3xl font-bold">Cultura<span class="text-terracotta">Pulse</span></h1>
-  <p id="data" class="text-sm text-zinc-500 mt-1"></p>
-  <p id="avviso" class="mt-3 text-sm rounded-xl bg-amber-100 text-amber-900 px-3 py-2" hidden></p>
+<header class="sticky top-0 z-30 bg-carta/75 backdrop-blur-md border-b border-filo">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-baseline justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">Cultura<span class="italic font-normal text-terracotta">Pulse</span></h1>
+    <p id="data" class="text-xs text-stone-500 text-right"></p>
+  </div>
 </header>
 
 <main class="max-w-5xl mx-auto px-4">
-  <section class="mt-6" aria-label="Radar piattaforme">
-    <h2 class="text-xl font-bold mb-3">Il radar di oggi</h2>
-    <div id="radar" class="scorri flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 lg:px-0 lg:grid lg:grid-cols-4 lg:mx-0 lg:px-0"></div>
-    <details class="mt-2 text-xs text-zinc-500"><summary class="cursor-pointer">Da dove arrivano questi dati</summary>
+  <p id="avviso" class="mt-4 text-sm rounded-2xl bg-amber-100 text-amber-900 px-4 py-2.5" hidden></p>
+
+  <section class="mt-7" aria-label="Radar piattaforme">
+    <h2 class="text-2xl font-medium tracking-tight mb-3">Il radar di oggi</h2>
+    <div id="tab" role="tablist" class="grid grid-cols-4 gap-2"></div>
+    <div id="pannello" role="tabpanel" class="mt-3 bg-white border border-filo rounded-[1.75rem] p-5 sm:p-7 shadow-sm"></div>
+    <details class="mt-3 text-xs text-stone-500"><summary class="cursor-pointer">Da dove arrivano questi dati</summary>
       <p class="mt-1">Sono titoli di notizie, ricerche e feed pubblici, interpretati da un'AI. Non sono statistiche di Instagram o TikTok: trattali come ipotesi da mettere alla prova.</p>
       <ul id="fonti" class="mt-1"></ul>
     </details>
   </section>
 
-  <section id="hero" class="mt-8"></section>
+  <section id="hero" class="mt-10"></section>
 
-  <section class="mt-8">
-    <h2 class="text-xl font-bold mb-3">Schede operative</h2>
-    <label class="flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-4 py-2.5">
-      <i data-lucide="search" class="w-4 h-4 text-zinc-400"></i>
+  <section class="mt-10">
+    <h2 class="text-2xl font-medium tracking-tight mb-3">Schede operative</h2>
+    <label class="flex items-center gap-2 bg-white border border-filo rounded-full px-5 py-3 shadow-sm focus-within:border-terracotta transition-all duration-300">
+      <i data-lucide="search" class="w-4 h-4 text-stone-400"></i>
       <input id="cerca" type="search" placeholder="Cerca un format, un tema, una parola" class="w-full bg-transparent text-base outline-none">
     </label>
-    <div id="filtri-piattaforma" class="scorri flex gap-2 overflow-x-auto mt-3"></div>
-    <div id="filtri-tematica" class="scorri flex gap-2 overflow-x-auto mt-2"></div>
-    <div id="griglia" class="grid gap-4 md:grid-cols-2 mt-4"></div>
+    <div id="filtri-piattaforma" class="scorri flex gap-2 overflow-x-auto mt-3 py-0.5"></div>
+    <div id="filtri-tematica" class="scorri flex gap-2 overflow-x-auto mt-2 py-0.5"></div>
+    <div id="griglia" class="grid gap-5 md:grid-cols-2 mt-5"></div>
   </section>
 </main>
 
-<button id="apri" class="fixed bottom-5 right-4 z-30 flex items-center gap-2 rounded-full bg-carbone text-white px-5 py-3 font-semibold shadow-lg">
-  <i data-lucide="bookmark" class="w-5 h-5"></i> Idee da girare <span id="conta" class="bg-terracotta rounded-full px-2 text-sm">0</span>
+<button id="apri" class="fixed bottom-5 right-4 z-30 flex items-center gap-2 rounded-full bg-inchiostro text-white pl-5 pr-3 py-3 font-semibold shadow-xl transition-all duration-300 hover:-translate-y-1 active:scale-95">
+  <i data-lucide="bookmark" class="w-5 h-5"></i> Idee da Girare <span id="conta" class="inline-block min-w-[1.75rem] text-center bg-terracotta rounded-full px-2 py-0.5 text-sm tabular-nums">0</span>
 </button>
 
-<div id="velo" class="fixed inset-0 z-40 bg-black/40" hidden></div>
-<aside id="cassetto" class="fixed z-50 inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-carta p-4 md:left-auto md:top-0 md:w-[28rem] md:max-h-none md:rounded-none" role="dialog" aria-label="Le mie idee da girare" hidden>
-  <div class="flex items-center justify-between">
-    <h2 class="text-xl font-bold">Le mie Idee da Girare</h2>
-    <button id="chiudi" class="p-2" aria-label="Chiudi"><i data-lucide="x" class="w-5 h-5"></i></button>
+<dialog id="modale" aria-labelledby="titolo-modale">
+  <div class="sticky top-0 flex justify-end px-3 pt-3 bg-[#FFFDF9]/90 backdrop-blur-md">
+    <button data-chiudi class="rounded-full border border-filo p-2" aria-label="Chiudi"><i data-lucide="x" class="w-5 h-5"></i></button>
   </div>
-  <p class="text-xs text-zinc-500 mb-3">Restano solo su questo telefono. Ogni tanto scarica la scaletta come copia.</p>
-  <div id="idee" class="space-y-3"></div>
-  <button id="scarica" class="mt-4 w-full flex justify-center items-center gap-2 rounded-full bg-bosco text-white py-3 font-semibold">
-    <i data-lucide="download" class="w-4 h-4"></i> Scarica la scaletta (.txt)
-  </button>
-</aside>
+  <div id="dettaglio" class="px-5 sm:px-8 pb-5"></div>
+  <div id="azioni-modale" class="sticky bottom-0 flex gap-2 px-5 sm:px-8 py-4 border-t border-filo bg-[#FFFDF9]/90 backdrop-blur-md"></div>
+</dialog>
+
+<dialog id="cassetto" aria-label="Le mie idee da girare">
+  <div class="p-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-2xl font-medium tracking-tight">Le mie Idee da Girare</h2>
+      <button data-chiudi class="rounded-full border border-filo p-2" aria-label="Chiudi"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <p class="text-xs text-stone-500 mt-1 mb-4">Restano solo su questo telefono. Ogni tanto scarica la scaletta come copia.</p>
+    <div id="idee" class="space-y-3"></div>
+    <button id="scarica" class="mt-5 w-full flex justify-center items-center gap-2 rounded-full bg-salvia text-white py-3 font-semibold transition-all duration-300 active:scale-95">
+      <i data-lucide="download" class="w-4 h-4"></i> Scarica la scaletta (.txt)
+    </button>
+  </div>
+</dialog>
+
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="riserva">
 {
@@ -243,62 +288,109 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const icona = (nome, classe = 'w-4 h-4') => `<i data-lucide="${nome}" class="${classe} shrink-0"></i>`;
 const icone = () => window.lucide && lucide.createIcons();
 
-let dati, filtroP = '', filtroT = '';
+let dati, filtroP = '', filtroT = '', canale = 'instagram', aperta = null, timerToast;
 let idee = [];
 try { idee = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch (e) {}
 
 function salva() {
   try { localStorage.setItem(CHIAVE, JSON.stringify(idee)); }
   catch (e) { avvisa('Il browser non permette di salvare (navigazione privata?).'); }
-  $('conta').textContent = idee.length;
+  conta(idee.length);
 }
 function avvisa(testo) { $('avviso').textContent = testo; $('avviso').hidden = false; }
 const salvata = id => idee.some(i => i.id === id);
 const trova = id => dati.spunti_virali.find(s => s.id === id) || idee.find(i => i.id === id);
 
-function pulsanti(s) {
-  return `<div class="flex flex-wrap gap-2 mt-4">
-    <button data-copia="${esc(s.id)}" class="flex items-center gap-2 rounded-full bg-carbone text-white px-4 py-2.5 text-sm font-semibold">${icona('copy')}<span>Copia Copione (Hook + CTA)</span></button>
-    <button data-salva="${esc(s.id)}" aria-pressed="${salvata(s.id)}" class="flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold ${salvata(s.id) ? 'bg-bosco border-bosco text-white' : 'border-bosco text-bosco'}">${icona(salvata(s.id) ? 'check' : 'bookmark-plus')}${salvata(s.id) ? 'Salvata' : 'Salva nelle Idee da Girare'}</button>
-  </div>`;
+// Contatore che scorre fino al nuovo valore e dà un piccolo rimbalzo
+function conta(n) {
+  const el = $('conta'), da = Number(el.textContent) || 0;
+  if (da === n) return;
+  const inizio = performance.now();
+  const passo = t => {
+    const k = Math.min((t - inizio) / 400, 1);
+    el.textContent = Math.round(da + (n - da) * k);
+    if (k < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+  el.classList.remove('rimbalzo'); void el.offsetWidth; el.classList.add('rimbalzo');
+}
+
+function toast(testo) {
+  const t = $('toast');
+  // richiudendo e riaprendo il popover, il messaggio resta sopra al modale
+  try { if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } catch (e) {}
+  t.textContent = testo; t.classList.add('visibile');
+  clearTimeout(timerToast);
+  timerToast = setTimeout(() => t.classList.remove('visibile'), 2200);
+}
+
+const BOTTONE = 'inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-all duration-300 active:scale-95';
+
+function bottoneSalva(s) {
+  const si = salvata(s.id);
+  return `<button data-salva="${esc(s.id)}" aria-pressed="${si}" class="${BOTTONE} border ${si ? 'bg-salvia border-salvia text-white' : 'border-filo text-inchiostro hover:border-salvia hover:text-salvia'}">${icona(si ? 'check' : 'bookmark-plus')}${si ? 'Salvata' : 'Salva Idea'}</button>`;
 }
 
 function scheda(s, hero = false) {
-  return `<article class="rounded-3xl p-5 ${hero ? 'bg-orange-50 border-2 border-terracotta' : 'bg-white border border-zinc-200'}">
-    ${hero ? `<p class="flex items-center gap-2 text-terracotta font-bold text-sm mb-2">${icona('flame')} Scommessa Virale del Giorno</p>` : ''}
-    <p class="inline-block text-xs font-medium rounded-full bg-zinc-100 text-zinc-700 px-3 py-1">${esc(s.origine_segnale)}</p>
-    <h3 class="${hero ? 'text-2xl' : 'text-xl'} font-bold mt-2 leading-tight">${esc(s.titolo_format)}</h3>
-    <p class="text-xs text-zinc-500 mt-1">${esc(s.piattaforma_focus)} · ${esc(s.tematica)}<br>Stima: ${esc(s.potenziale_virale)}</p>
-    <div class="mt-3 rounded-2xl bg-carbone text-white p-4">
-      <p class="text-xs font-bold text-orange-300 mb-1">Gancio (primi 3 secondi)</p><p class="font-medium">${esc(s.gancio_visivo_e_verbale)}</p></div>
-    <div class="grid sm:grid-cols-2 gap-2 mt-3 text-sm">
-      <div class="rounded-2xl bg-green-50 p-3"><p class="flex items-center gap-1 font-bold text-bosco">${icona('check-circle-2')} Perché funziona</p><p>${esc(s.perche_funziona)}</p></div>
-      <div class="rounded-2xl bg-red-50 p-3"><p class="flex items-center gap-1 font-bold text-red-700">${icona('x-circle')} Cosa evitare</p><p>${esc(s.cosa_evitare)}</p></div>
+  return `<article class="carta flex flex-col rounded-[1.75rem] p-5 sm:p-6 ${hero ? 'md:p-9 !border-terracotta/40' : ''}">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      ${hero ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-terracotta text-white px-3 py-1">${icona('flame', 'w-3.5 h-3.5')}Scommessa Virale del Giorno</span>` : ''}
+      <span class="rounded-full bg-salvia/10 text-salvia px-3 py-1">${esc(s.piattaforma_focus)}</span>
     </div>
-    <p class="mt-3 text-sm"><strong>Angolo originale.</strong> ${esc(s.angolo_originale)}</p>
-    <p class="mt-2 text-sm"><strong>CTA commenti.</strong> ${esc(s.cta_commenti)}</p>
-    ${pulsanti(s)}
+    <h3 class="mt-4 font-medium leading-[1.1] tracking-tight ${hero ? 'text-3xl md:text-5xl max-w-3xl' : 'text-2xl'}">${esc(s.titolo_format)}</h3>
+    <figure class="mt-4 mb-5 rounded-2xl bg-carta border-l-[3px] border-terracotta px-4 py-3.5">
+      <figcaption class="text-xs font-semibold text-terracotta">Il Gancio · primi 3 secondi</figcaption>
+      <blockquote class="mt-1 font-titoli ${hero ? 'text-xl md:text-2xl' : 'text-lg'} leading-snug">${esc(s.gancio_visivo_e_verbale)}</blockquote>
+    </figure>
+    <div class="mt-auto flex flex-wrap gap-2">
+      <button data-apri="${esc(s.id)}" class="${BOTTONE} flex-1 sm:flex-none bg-inchiostro text-white hover:bg-terracotta">Apri Strategia Completa ${icona('arrow-up-right')}</button>
+      ${bottoneSalva(s)}
+    </div>
   </article>`;
 }
 
+function disegnaModale() {
+  const s = trova(aperta);
+  if (!s) return;
+  const sezione = (titolo, testo, ic, classi) => `<section class="rounded-2xl p-4 ${classi}">
+    <h4 class="flex items-center gap-2 text-sm font-bold">${icona(ic)}${titolo}</h4><p class="mt-1.5 leading-relaxed">${esc(testo)}</p></section>`;
+  $('dettaglio').innerHTML = `
+    <p class="text-xs font-semibold text-salvia">${esc(s.piattaforma_focus)} · ${esc(s.tematica)}</p>
+    <h2 id="titolo-modale" class="mt-2 text-3xl font-medium leading-tight tracking-tight">${esc(s.titolo_format)}</h2>
+    <p class="mt-2 text-sm text-stone-500">Segnale di partenza: ${esc(s.origine_segnale)}<br>Stima dell'AI: ${esc(s.potenziale_virale)}</p>
+    <blockquote class="mt-5 border-l-[3px] border-terracotta pl-4 font-titoli text-xl leading-snug">${esc(s.gancio_visivo_e_verbale)}</blockquote>
+    <div class="mt-5 space-y-3">
+      ${sezione('Perché funziona', s.perche_funziona, 'check-circle-2', 'bg-salvia/10 [&>h4]:text-salvia')}
+      ${sezione('Cosa evitare', s.cosa_evitare, 'x-circle', 'bg-red-50 [&>h4]:text-red-700')}
+      ${sezione("L'Angolo Originale", s.angolo_originale, 'sparkles', 'border border-filo')}
+      ${sezione('CTA per i commenti', s.cta_commenti, 'message-circle', 'border border-filo')}
+    </div>`;
+  $('azioni-modale').innerHTML = `<button data-copia="${esc(s.id)}" class="${BOTTONE} flex-1 bg-inchiostro text-white hover:bg-terracotta">${icona('copy')}<span>Copia Copione</span></button>${bottoneSalva(s)}`;
+  icone();
+}
+
 function disegnaRadar() {
-  $('radar').innerHTML = Object.entries(PIATTAFORME).map(([chiave, [nome, ic]]) => {
-    const p = dati.polso_piattaforme[chiave];
-    const lista = (voci, segno, colore) => voci.map(v => `<li class="flex gap-1.5"><span class="${colore} font-bold">${segno}</span><span>${esc(v)}</span></li>`).join('');
-    return `<article class="snap-start shrink-0 w-[78%] sm:w-72 lg:w-auto bg-white border border-zinc-200 rounded-2xl p-4 text-sm">
-      <h3 class="flex items-center gap-2 font-bold text-base">${icona(ic)} ${nome}</h3>
-      <p class="mt-1 text-zinc-600">${esc(p.stato_trend)}</p>
-      <p class="mt-3 text-xs font-bold text-bosco">Cosa va</p><ul class="space-y-1">${lista(p.cosa_va, '+', 'text-bosco')}</ul>
-      <p class="mt-3 text-xs font-bold text-terracotta">Cosa non va</p><ul class="space-y-1">${lista(p.cosa_non_va, '−', 'text-terracotta')}</ul>
-    </article>`;
+  $('tab').innerHTML = Object.entries(PIATTAFORME).map(([chiave, [nome, ic]]) => {
+    const si = chiave === canale;
+    return `<button role="tab" id="tab-${chiave}" aria-selected="${si}" aria-controls="pannello" data-canale="${chiave}" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border px-1 py-3 text-xs sm:text-sm font-semibold transition-all duration-300 ${si ? 'bg-inchiostro border-inchiostro text-white shadow-lg -translate-y-0.5' : 'bg-white border-filo hover:border-terracotta'}">${icona(ic, 'w-5 h-5')}<span>${chiave === 'google_trends' ? 'Google' : nome}</span></button>`;
   }).join('');
+  const p = dati.polso_piattaforme[canale];
+  const lista = (voci, ic, colore) => voci.map(v => `<li class="flex gap-2.5"><span class="${colore} mt-0.5">${icona(ic)}</span><span>${esc(v)}</span></li>`).join('');
+  $('pannello').setAttribute('aria-labelledby', 'tab-' + canale);
+  $('pannello').innerHTML = `<div class="entra">
+    <p class="font-titoli text-xl sm:text-2xl leading-snug">${esc(p.stato_trend)}</p>
+    <div class="grid md:grid-cols-2 gap-5 mt-5 text-sm leading-relaxed">
+      <div><h3 class="font-testo text-sm font-bold text-salvia mb-2">Cosa va</h3><ul class="space-y-2">${lista(p.cosa_va, 'plus', 'text-salvia')}</ul></div>
+      <div><h3 class="font-testo text-sm font-bold text-terracotta mb-2">Cosa evitare</h3><ul class="space-y-2">${lista(p.cosa_non_va, 'minus', 'text-terracotta')}</ul></div>
+    </div></div>`;
   $('fonti').innerHTML = (dati.fonti || []).map(f => `<li>${esc(f.nome)}: ${f.titoli ? esc(f.titoli) + ' titoli' : 'non ha risposto'}</li>`).join('')
     || '<li>Scheda iniziale compilata a mano il 25/12/2026.</li>';
+  icone();
 }
 
 function disegnaFiltri(contenitore, voci, attivo, tipo) {
   $(contenitore).innerHTML = ['', ...voci].map(v =>
-    `<button data-filtro="${tipo}" data-valore="${esc(v)}" aria-pressed="${v === attivo}" class="whitespace-nowrap rounded-full border px-3.5 py-2 text-sm ${v === attivo ? 'bg-terracotta border-terracotta text-white' : 'bg-white border-zinc-200'}">${v ? esc(v) : (tipo === 'p' ? 'Tutti i canali' : 'Tutti i temi')}</button>`).join('');
+    `<button data-filtro="${tipo}" data-valore="${esc(v)}" aria-pressed="${v === attivo}" class="whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-all duration-300 ${v === attivo ? 'bg-terracotta border-terracotta text-white' : 'bg-white border-filo hover:border-terracotta'}">${v ? esc(v) : (tipo === 'p' ? 'Tutti i canali' : 'Tutti i temi')}</button>`).join('');
 }
 
 function disegnaSchede() {
@@ -307,22 +399,22 @@ function disegnaSchede() {
     (!filtroP || s.piattaforma_focus === filtroP) && (!filtroT || s.tematica === filtroT) &&
     (!q || Object.values(s).join(' ').toLowerCase().includes(q)));
   $('hero').innerHTML = scheda(dati.spunti_virali[0], true);
-  $('griglia').innerHTML = filtrate.map(s => scheda(s)).join('') || '<p class="text-zinc-500">Nessuna scheda con questi filtri.</p>';
+  $('griglia').innerHTML = filtrate.map(s => scheda(s)).join('') || '<p class="text-stone-500">Nessuna scheda con questi filtri.</p>';
   disegnaFiltri('filtri-piattaforma', FOCUS, filtroP, 'p');
   disegnaFiltri('filtri-tematica', TEMATICHE, filtroT, 't');
   icone();
 }
 
 function disegnaIdee() {
-  $('idee').innerHTML = idee.map(i => `<div class="bg-white border border-zinc-200 rounded-2xl p-3">
-    <div class="flex justify-between gap-2"><h3 class="font-bold ${i.girato ? 'line-through text-zinc-400' : ''}">${esc(i.titolo_format)}</h3>
-      <button data-rimuovi="${esc(i.id)}" aria-label="Rimuovi" class="p-1 text-zinc-400">${icona('trash-2')}</button></div>
-    <p class="text-sm text-zinc-600 mt-1">${esc(i.gancio_visivo_e_verbale)}</p>
-    <input data-libro="${esc(i.id)}" value="${esc(i.libro || '')}" placeholder="Libro o argomento da abbinare" class="mt-2 w-full rounded-xl border border-zinc-200 px-3 py-2 text-base">
+  $('idee').innerHTML = idee.map(i => `<div class="bg-white border border-filo rounded-2xl p-3">
+    <div class="flex justify-between gap-2"><h3 class="font-bold ${i.girato ? 'line-through text-stone-400' : ''}">${esc(i.titolo_format)}</h3>
+      <button data-rimuovi="${esc(i.id)}" aria-label="Rimuovi" class="p-1 text-stone-400">${icona('trash-2')}</button></div>
+    <p class="text-sm text-stone-600 mt-1">${esc(i.gancio_visivo_e_verbale)}</p>
+    <input data-libro="${esc(i.id)}" value="${esc(i.libro || '')}" placeholder="Libro o argomento da abbinare" class="mt-2 w-full rounded-xl border border-filo px-3 py-2 text-base">
     <div class="flex items-center justify-between mt-2">
-      <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" data-girato="${esc(i.id)}" ${i.girato ? 'checked' : ''} class="w-5 h-5 accent-green-700"> Girato ✅</label>
+      <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" data-girato="${esc(i.id)}" ${i.girato ? 'checked' : ''} class="w-5 h-5 accent-[#3F6212]"> Girato ✅</label>
       <button data-copia="${esc(i.id)}" class="flex items-center gap-1 text-sm font-semibold text-terracotta">${icona('copy')}<span>Copia</span></button>
-    </div></div>`).join('') || '<p class="text-zinc-500 text-sm">Ancora niente. Salva una scheda e la ritrovi qui.</p>';
+    </div></div>`).join('') || '<p class="text-stone-500 text-sm">Ancora niente. Salva una scheda e la ritrovi qui.</p>';
   icone();
 }
 
@@ -335,33 +427,47 @@ async function copia(testo) {
   }
 }
 
-function apriCassetto(aperto) {
-  $('cassetto').hidden = $('velo').hidden = !aperto;
-  document.body.style.overflow = aperto ? 'hidden' : '';
-  if (aperto) disegnaIdee();
+function apriFinestra(id) {
+  $(id).showModal();
+  $(id).scrollTop = 0;
+  document.body.style.overflow = 'hidden';
 }
+function apriCassetto() { disegnaIdee(); apriFinestra('cassetto'); }
 
 document.addEventListener('click', async e => {
+  // un tocco sullo sfondo scuro chiude la finestra
+  if (e.target.tagName === 'DIALOG') return e.target.close();
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if ('chiudi' in d) b.closest('dialog').close();
+  if (d.canale) { canale = d.canale; disegnaRadar(); $('tab-' + canale).focus({ preventScroll: true }); }
+  if (d.apri) { aperta = d.apri; disegnaModale(); apriFinestra('modale'); }
   if (d.filtro) { d.filtro === 'p' ? filtroP = d.valore : filtroT = d.valore; disegnaSchede(); }
   if (d.copia) {
     const s = trova(d.copia);
     const ok = await copia(`GANCIO\n${s.gancio_visivo_e_verbale}\n\nCTA\n${s.cta_commenti}`);
-    const etichetta = b.querySelector('span'), prima = etichetta.textContent;
-    etichetta.textContent = ok ? 'Copiato ✓' : 'Copia non riuscita';
-    setTimeout(() => etichetta.textContent = prima, 1800);
+    const etichetta = b.querySelector('span');
+    toast(ok ? 'Copione copiato' : 'Copia non riuscita');
+    if (ok) {
+      b.classList.add('copiato'); etichetta.textContent = 'Copiato ✓';
+      clearTimeout(b.timer);
+      b.timer = setTimeout(() => { b.classList.remove('copiato'); etichetta.textContent = b.closest('#modale') ? 'Copia Copione' : 'Copia'; }, 1800);
+    }
   }
   if (d.salva) {
-    if (salvata(d.salva)) idee = idee.filter(i => i.id !== d.salva);
+    const c = salvata(d.salva);
+    if (c) idee = idee.filter(i => i.id !== d.salva);
     else idee.unshift({ ...trova(d.salva), libro: '', girato: false });
-    salva(); disegnaSchede();
+    salva(); disegnaSchede(); if ($('modale').open) disegnaModale();
+    toast(c ? 'Idea rimossa' : 'Salvata nelle Idee da Girare');
   }
   if (d.rimuovi && confirm('Togliere questa idea?')) {
     idee = idee.filter(i => i.id !== d.rimuovi); salva(); disegnaIdee(); disegnaSchede();
   }
 });
+// Alla chiusura di una finestra torna lo scorrimento della pagina
+document.querySelectorAll('dialog').forEach(f => f.addEventListener('close', () => document.body.style.overflow = ''));
 document.addEventListener('input', e => {
   const d = e.target.dataset;
   if (d.libro) { idee.find(i => i.id === d.libro).libro = e.target.value; salva(); }
@@ -371,9 +477,7 @@ document.addEventListener('change', e => {
   if (d.girato) { idee.find(i => i.id === d.girato).girato = e.target.checked; salva(); disegnaIdee(); }
 });
 $('cerca').addEventListener('input', disegnaSchede);
-$('apri').onclick = () => apriCassetto(true);
-$('chiudi').onclick = $('velo').onclick = () => apriCassetto(false);
-document.addEventListener('keydown', e => e.key === 'Escape' && apriCassetto(false));
+$('apri').onclick = apriCassetto;
 $('scarica').onclick = () => {
   const testo = idee.map((i, n) => `${n + 1}. ${i.titolo_format} ${i.girato ? '[GIRATO]' : '[DA GIRARE]'}
 Libro/argomento: ${i.libro || '-'}
