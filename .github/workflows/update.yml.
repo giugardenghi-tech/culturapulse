@@ -1,0 +1,62 @@
+name: CulturaPulse - aggiorna e pubblica
+
+on:
+  schedule:
+    - cron: '30 7 * * *'   # 07:30 UTC = 08:30 in Italia d'inverno, 09:30 d'estate
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'trends.json']
+
+permissions:
+  contents: write    # per salvare trends.json
+  pages: write       # per pubblicare il sito
+  id-token: write    # richiesto dalla pubblicazione su Pages
+
+concurrency:
+  group: culturapulse
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Raccolta e sintesi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 aggiorna_trend.py
+      - name: Salva solo se ci sono modifiche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trends.json
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+          else
+            git commit -m "Aggiornamento trend"
+            git pull --rebase
+            git push
+          fi
+
+  pubblica:
+    needs: aggiorna
+    if: always() && (needs.aggiorna.result == 'success' || needs.aggiorna.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # prende anche il commit appena fatto
+      - name: Prepara i file del sito
+        run: |
+          mkdir _site
+          cp index.html trends.json _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
