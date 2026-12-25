@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="noindex">
+<title>CulturaPulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  if (window.tailwind) tailwind.config = { theme: { extend: {
+    colors: { carta: '#FAF8F5', carbone: '#18181B', terracotta: '#C2410C', bosco: '#15803D' },
+    fontFamily: { titoli: ['Fraunces', 'Georgia', 'serif'], testo: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
+  } } };
+</script>
+<style>
+  body { background:#FAF8F5; color:#18181B; font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  h1,h2,h3 { font-family:Fraunces,Georgia,serif; }
+  .scorri { scrollbar-width:none; } .scorri::-webkit-scrollbar { display:none; }
+  [hidden] { display:none !important; }
+  button:focus-visible, input:focus-visible { outline:2px solid #C2410C; outline-offset:2px; }
+</style>
+</head>
+<body class="antialiased pb-28">
+
+<header class="max-w-5xl mx-auto px-4 pt-6">
+  <h1 class="text-3xl font-bold">Cultura<span class="text-terracotta">Pulse</span></h1>
+  <p id="data" class="text-sm text-zinc-500 mt-1"></p>
+  <p id="avviso" class="mt-3 text-sm rounded-xl bg-amber-100 text-amber-900 px-3 py-2" hidden></p>
+</header>
+
+<main class="max-w-5xl mx-auto px-4">
+  <section class="mt-6" aria-label="Radar piattaforme">
+    <h2 class="text-xl font-bold mb-3">Il radar di oggi</h2>
+    <div id="radar" class="scorri flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 lg:px-0 lg:grid lg:grid-cols-4 lg:mx-0 lg:px-0"></div>
+    <details class="mt-2 text-xs text-zinc-500"><summary class="cursor-pointer">Da dove arrivano questi dati</summary>
+      <p class="mt-1">Sono titoli di notizie, ricerche e feed pubblici, interpretati da un'AI. Non sono statistiche di Instagram o TikTok: trattali come ipotesi da mettere alla prova.</p>
+      <ul id="fonti" class="mt-1"></ul>
+    </details>
+  </section>
+
+  <section id="hero" class="mt-8"></section>
+
+  <section class="mt-8">
+    <h2 class="text-xl font-bold mb-3">Schede operative</h2>
+    <label class="flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-4 py-2.5">
+      <i data-lucide="search" class="w-4 h-4 text-zinc-400"></i>
+      <input id="cerca" type="search" placeholder="Cerca un format, un tema, una parola" class="w-full bg-transparent text-base outline-none">
+    </label>
+    <div id="filtri-piattaforma" class="scorri flex gap-2 overflow-x-auto mt-3"></div>
+    <div id="filtri-tematica" class="scorri flex gap-2 overflow-x-auto mt-2"></div>
+    <div id="griglia" class="grid gap-4 md:grid-cols-2 mt-4"></div>
+  </section>
+</main>
+
+<button id="apri" class="fixed bottom-5 right-4 z-30 flex items-center gap-2 rounded-full bg-carbone text-white px-5 py-3 font-semibold shadow-lg">
+  <i data-lucide="bookmark" class="w-5 h-5"></i> Idee da girare <span id="conta" class="bg-terracotta rounded-full px-2 text-sm">0</span>
+</button>
+
+<div id="velo" class="fixed inset-0 z-40 bg-black/40" hidden></div>
+<aside id="cassetto" class="fixed z-50 inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-carta p-4 md:left-auto md:top-0 md:w-[28rem] md:max-h-none md:rounded-none" role="dialog" aria-label="Le mie idee da girare" hidden>
+  <div class="flex items-center justify-between">
+    <h2 class="text-xl font-bold">Le mie Idee da Girare</h2>
+    <button id="chiudi" class="p-2" aria-label="Chiudi"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <p class="text-xs text-zinc-500 mb-3">Restano solo su questo telefono. Ogni tanto scarica la scaletta come copia.</p>
+  <div id="idee" class="space-y-3"></div>
+  <button id="scarica" class="mt-4 w-full flex justify-center items-center gap-2 rounded-full bg-bosco text-white py-3 font-semibold">
+    <i data-lucide="download" class="w-4 h-4"></i> Scarica la scaletta (.txt)
+  </button>
+</aside>
+
+<script type="application/json" id="riserva">
+{
+  "last_updated": "2026-12-25T10:00:00Z",
+  "polso_piattaforme": {
+    "instagram": {
+      "stato_trend": "Premiati originalità, condivisioni in privato e contenuti freschi (segnale indiretto, da guide di settore).",
+      "cosa_va": [
+        "Reel che viene voglia di mandare a un'amica: gli invii in DM sono un segnale di ranking forte",
+        "Contenuti originali e riconoscibili, caroselli compresi"
+      ],
+      "cosa_non_va": [
+        "Video ricaricati con il watermark di TikTok o CapCut",
+        "Immagini AI realistiche senza etichetta: dal 2 dicembre rischiano di non essere consigliate"
+      ]
+    },
+    "tiktok": {
+      "stato_trend": "Letture da vacanza: rom-com, thriller e cozy fantasy consigliati per le feste.",
+      "cosa_va": [
+        "Libri da divorare in due giorni sul divano",
+        "Il racconto dell'effetto emotivo di un finale, senza spoiler"
+      ],
+      "cosa_non_va": [
+        "Le solite classifiche di titoli BookTok già visti mille volte"
+      ]
+    },
+    "reddit": {
+      "stato_trend": "Nessun dato diretto: Reddit ha chiuso l'accesso anonimo ai propri contenuti.",
+      "cosa_va": [
+        "Da verificare a mano: le discussioni su r/Libri, dall'app",
+        "Ipotesi (non misurata): i bilanci di fine anno, delusioni comprese"
+      ],
+      "cosa_non_va": [
+        "Fidarsi di un 'trend Reddit' che nessuno ha letto davvero"
+      ]
+    },
+    "google_trends": {
+      "stato_trend": "Nessuna rilevazione nella scheda iniziale: arriverà con il primo aggiornamento automatico.",
+      "cosa_va": [
+        "Intanto, da Il Libraio: a Natale dominano autori italiani, thriller e gialli",
+        "Il libro-gioco Murdoku resta un fenomeno dell'anno"
+      ],
+      "cosa_non_va": [
+        "Forzare un libro dentro una notizia virale che non c'entra"
+      ]
+    }
+  },
+  "spunti_virali": [
+    {
+      "id": "seed-20261225-1",
+      "titolo_format": "Il Libro che ti hanno Regalato (e non avresti scelto)",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Storytelling Personale",
+      "origine_segnale": "Calendario: 25-31 dicembre + classifiche di Natale",
+      "potenziale_virale": "Alto - invita a raccontare la propria storia",
+      "perche_funziona": "Chi guarda ha appena scartato un regalo e si riconosce. Un libro donato parla di come gli altri ci vedono.",
+      "cosa_evitare": "Fare il solito unboxing con la lista dei titoli.",
+      "gancio_visivo_e_verbale": "Scarta a metà un pacco a forma di libro, fermati e guarda in camera. A schermo: 'Chi me l'ha regalato pensa che io sia così'.",
+      "angolo_originale": "Leggi il regalo come un ritratto: cosa dice di te, secondo chi l'ha scelto? Niente voto, solo interpretazione.",
+      "cta_commenti": "Qual è il libro regalato che vi ha fatto pensare 'ma allora non mi conosci'?"
+    },
+    {
+      "id": "seed-20261225-2",
+      "titolo_format": "Il Processo al Personaggio",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Classici Riletti",
+      "origine_segnale": "Ipotesi editoriale: riscoperta dei classici su BookTok",
+      "potenziale_virale": "Alto - divide il pubblico",
+      "perche_funziona": "Prendere parte è più facile che recensire. Il verdetto spinge a commentare e a mandare il video a chi la pensa diversamente.",
+      "cosa_evitare": "Riassumere la trama per un minuto prima di arrivare all'accusa.",
+      "gancio_visivo_e_verbale": "Batti un martelletto (o un libro) sul tavolo. Frase: 'Anna Karenina è imputata. E io sono l'accusa.'",
+      "angolo_originale": "Serie in due puntate: accusa e difesa. Il verdetto lo danno i commenti e lo annunci nel terzo video.",
+      "cta_commenti": "Colpevole o assolta? Una sola prova a sostegno."
+    },
+    {
+      "id": "seed-20261225-3",
+      "titolo_format": "Anti-Recensione in 15 secondi",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Bilanci di fine anno",
+      "potenziale_virale": "Alto - breve e rivedibile",
+      "perche_funziona": "Una delusione dichiarata sembra sincera tra tante liste entusiaste.",
+      "cosa_evitare": "Demolire l'autore o i lettori a cui è piaciuto.",
+      "gancio_visivo_e_verbale": "Chiudi di scatto il libro davanti alla camera. Frase: 'Non fa per te se...'",
+      "angolo_originale": "Tre motivi per NON leggerlo e uno per leggerlo lo stesso.",
+      "cta_commenti": "Quale libro amato da tutti avete mollato a metà?"
+    },
+    {
+      "id": "seed-20261225-4",
+      "titolo_format": "Il Finale senza Spoiler",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Segnale BookTok: video che raccontano l'effetto di un finale",
+      "potenziale_virale": "Alto - genera curiosità",
+      "perche_funziona": "L'informazione mancante trattiene lo sguardo: si sa cosa ha provocato il libro, non perché.",
+      "cosa_evitare": "Frasi generiche come 'mi ha distrutta' senza un gesto concreto.",
+      "gancio_visivo_e_verbale": "Primo piano sull'ultima pagina coperta con la mano. A schermo: 'Dopo pagina [numero] ho dovuto uscire di casa'. Usa solo se è successo davvero.",
+      "angolo_originale": "Mostra la traccia fisica lasciata dal libro: un appunto a margine, l'ora sul telefono, la tazza fredda.",
+      "cta_commenti": "Qual è l'ultimo finale dopo cui non siete riusciti a fare altro?"
+    },
+    {
+      "id": "seed-20261225-5",
+      "titolo_format": "Detective del Giallo",
+      "piattaforma_focus": "Storie & Community",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Classifiche: Murdoku e gialli italiani a Natale",
+      "potenziale_virale": "Medio-alto - interazione ripetuta",
+      "perche_funziona": "Indovinare coinvolge più che ascoltare un consiglio e fa tornare per la soluzione.",
+      "cosa_evitare": "Indizi impossibili o soluzione mai pubblicata.",
+      "gancio_visivo_e_verbale": "Disponi tre oggetti sul tavolo come prove. Frase: 'Tre indizi. Che romanzo è?'",
+      "angolo_originale": "Usa gialli che hai letto e crea un caso al giorno nelle storie, con classifica dei solutori.",
+      "cta_commenti": "Scrivete la soluzione: il primo che indovina sceglie il prossimo libro."
+    },
+    {
+      "id": "seed-20261225-6",
+      "titolo_format": "Cosa Vuol Dire 'Bestseller'",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Dietro le quinte Editoria",
+      "origine_segnale": "Il Libraio: classifiche di Natale 2026",
+      "potenziale_virale": "Medio - molto salvabile",
+      "perche_funziona": "Svela un meccanismo che tutti vedono e pochi conoscono.",
+      "cosa_evitare": "Citare cifre di vendita senza fonte.",
+      "gancio_visivo_e_verbale": "Prima slide: foto della pila all'ingresso di una libreria. Testo: 'Chi ha deciso che devi vedere proprio questi?'",
+      "angolo_originale": "Segui un libro dalla pila al tuo comodino, separando ciò che sai da ciò che supponi.",
+      "cta_commenti": "Scegliete mai un libro perché è in classifica? Siate sinceri."
+    },
+    {
+      "id": "seed-20261225-7",
+      "titolo_format": "Il Libro contro la Notizia",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Saggistica & Attualità",
+      "origine_segnale": "Dibattito di dicembre: etichette sui contenuti AI",
+      "potenziale_virale": "Medio - fa discutere",
+      "perche_funziona": "Offre un punto di vista lento su un tema che scorre veloce.",
+      "cosa_evitare": "Usare il libro come ornamento e dare un'opinione senza averlo letto.",
+      "gancio_visivo_e_verbale": "Affianca un libro allo schermo del telefono. Testo: 'Se è etichettato, smettiamo di crederci?'",
+      "angolo_originale": "Scegli un saggio o romanzo sul rapporto tra immagine e verità e porta una sola idea, con la pagina.",
+      "cta_commenti": "Vi fidate di più di una foto o di un racconto? Perché?"
+    },
+    {
+      "id": "seed-20261225-8",
+      "titolo_format": "La Libreria che Ero",
+      "piattaforma_focus": "Storie & Community",
+      "tematica": "Storytelling Personale",
+      "origine_segnale": "Passaggio al 2027",
+      "potenziale_virale": "Medio - crea legame",
+      "perche_funziona": "Il confronto tra chi si era e chi si è adesso invita a rispondere con il proprio.",
+      "cosa_evitare": "Elencare i buoni propositi di lettura con un numero da raggiungere.",
+      "gancio_visivo_e_verbale": "Sfila dallo scaffale un libro segnato dal tempo. Frase: 'A quindici anni credevo che questo parlasse di me.'",
+      "angolo_originale": "Rileggi una vecchia sottolineatura e rispondi a chi l'ha fatta.",
+      "cta_commenti": "Fotografate una vostra vecchia sottolineatura: la condividereste ancora?"
+    }
+  ]
+}
+</script>
+
+<script>
+const PIATTAFORME = {
+  instagram: ['Instagram', 'camera'], tiktok: ['TikTok', 'music-2'],
+  reddit: ['Reddit', 'messages-square'], google_trends: ['Google Trends', 'trending-up']
+};
+const FOCUS = ["Instagram Reels", "Caroselli IG", "Cross-posting IG + TikTok", "Storie & Community"];
+const TEMATICHE = ["Narrativa & Romanzi", "Dietro le quinte Editoria", "Saggistica & Attualità", "Classici Riletti", "Storytelling Personale"];
+const CHIAVE = 'culturapulse.idee';
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icona = (nome, classe = 'w-4 h-4') => `<i data-lucide="${nome}" class="${classe} shrink-0"></i>`;
+const icone = () => window.lucide && lucide.createIcons();
+
+let dati, filtroP = '', filtroT = '';
+let idee = [];
+try { idee = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch (e) {}
+
+function salva() {
+  try { localStorage.setItem(CHIAVE, JSON.stringify(idee)); }
+  catch (e) { avvisa('Il browser non permette di salvare (navigazione privata?).'); }
+  $('conta').textContent = idee.length;
+}
+function avvisa(testo) { $('avviso').textContent = testo; $('avviso').hidden = false; }
+const salvata = id => idee.some(i => i.id === id);
+const trova = id => dati.spunti_virali.find(s => s.id === id) || idee.find(i => i.id === id);
+
+function pulsanti(s) {
+  return `<div class="flex flex-wrap gap-2 mt-4">
+    <button data-copia="${esc(s.id)}" class="flex items-center gap-2 rounded-full bg-carbone text-white px-4 py-2.5 text-sm font-semibold">${icona('copy')}<span>Copia Copione (Hook + CTA)</span></button>
+    <button data-salva="${esc(s.id)}" aria-pressed="${salvata(s.id)}" class="flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold ${salvata(s.id) ? 'bg-bosco border-bosco text-white' : 'border-bosco text-bosco'}">${icona(salvata(s.id) ? 'check' : 'bookmark-plus')}${salvata(s.id) ? 'Salvata' : 'Salva nelle Idee da Girare'}</button>
+  </div>`;
+}
+
+function scheda(s, hero = false) {
+  return `<article class="rounded-3xl p-5 ${hero ? 'bg-orange-50 border-2 border-terracotta' : 'bg-white border border-zinc-200'}">
+    ${hero ? `<p class="flex items-center gap-2 text-terracotta font-bold text-sm mb-2">${icona('flame')} Scommessa Virale del Giorno</p>` : ''}
+    <p class="inline-block text-xs font-medium rounded-full bg-zinc-100 text-zinc-700 px-3 py-1">${esc(s.origine_segnale)}</p>
+    <h3 class="${hero ? 'text-2xl' : 'text-xl'} font-bold mt-2 leading-tight">${esc(s.titolo_format)}</h3>
+    <p class="text-xs text-zinc-500 mt-1">${esc(s.piattaforma_focus)} · ${esc(s.tematica)}<br>Stima: ${esc(s.potenziale_virale)}</p>
+    <div class="mt-3 rounded-2xl bg-carbone text-white p-4">
+      <p class="text-xs font-bold text-orange-300 mb-1">Gancio (primi 3 secondi)</p><p class="font-medium">${esc(s.gancio_visivo_e_verbale)}</p></div>
+    <div class="grid sm:grid-cols-2 gap-2 mt-3 text-sm">
+      <div class="rounded-2xl bg-green-50 p-3"><p class="flex items-center gap-1 font-bold text-bosco">${icona('check-circle-2')} Perché funziona</p><p>${esc(s.perche_funziona)}</p></div>
+      <div class="rounded-2xl bg-red-50 p-3"><p class="flex items-center gap-1 font-bold text-red-700">${icona('x-circle')} Cosa evitare</p><p>${esc(s.cosa_evitare)}</p></div>
+    </div>
+    <p class="mt-3 text-sm"><strong>Angolo originale.</strong> ${esc(s.angolo_originale)}</p>
+    <p class="mt-2 text-sm"><strong>CTA commenti.</strong> ${esc(s.cta_commenti)}</p>
+    ${pulsanti(s)}
+  </article>`;
+}
+
+function disegnaRadar() {
+  $('radar').innerHTML = Object.entries(PIATTAFORME).map(([chiave, [nome, ic]]) => {
+    const p = dati.polso_piattaforme[chiave];
+    const lista = (voci, segno, colore) => voci.map(v => `<li class="flex gap-1.5"><span class="${colore} font-bold">${segno}</span><span>${esc(v)}</span></li>`).join('');
+    return `<article class="snap-start shrink-0 w-[78%] sm:w-72 lg:w-auto bg-white border border-zinc-200 rounded-2xl p-4 text-sm">
+      <h3 class="flex items-center gap-2 font-bold text-base">${icona(ic)} ${nome}</h3>
+      <p class="mt-1 text-zinc-600">${esc(p.stato_trend)}</p>
+      <p class="mt-3 text-xs font-bold text-bosco">Cosa va</p><ul class="space-y-1">${lista(p.cosa_va, '+', 'text-bosco')}</ul>
+      <p class="mt-3 text-xs font-bold text-terracotta">Cosa non va</p><ul class="space-y-1">${lista(p.cosa_non_va, '−', 'text-terracotta')}</ul>
+    </article>`;
+  }).join('');
+  $('fonti').innerHTML = (dati.fonti || []).map(f => `<li>${esc(f.nome)}: ${f.titoli ? esc(f.titoli) + ' titoli' : 'non ha risposto'}</li>`).join('')
+    || '<li>Scheda iniziale compilata a mano il 25/12/2026.</li>';
+}
+
+function disegnaFiltri(contenitore, voci, attivo, tipo) {
+  $(contenitore).innerHTML = ['', ...voci].map(v =>
+    `<button data-filtro="${tipo}" data-valore="${esc(v)}" aria-pressed="${v === attivo}" class="whitespace-nowrap rounded-full border px-3.5 py-2 text-sm ${v === attivo ? 'bg-terracotta border-terracotta text-white' : 'bg-white border-zinc-200'}">${v ? esc(v) : (tipo === 'p' ? 'Tutti i canali' : 'Tutti i temi')}</button>`).join('');
+}
+
+function disegnaSchede() {
+  const q = $('cerca').value.trim().toLowerCase();
+  const filtrate = dati.spunti_virali.filter(s =>
+    (!filtroP || s.piattaforma_focus === filtroP) && (!filtroT || s.tematica === filtroT) &&
+    (!q || Object.values(s).join(' ').toLowerCase().includes(q)));
+  $('hero').innerHTML = scheda(dati.spunti_virali[0], true);
+  $('griglia').innerHTML = filtrate.map(s => scheda(s)).join('') || '<p class="text-zinc-500">Nessuna scheda con questi filtri.</p>';
+  disegnaFiltri('filtri-piattaforma', FOCUS, filtroP, 'p');
+  disegnaFiltri('filtri-tematica', TEMATICHE, filtroT, 't');
+  icone();
+}
+
+function disegnaIdee() {
+  $('idee').innerHTML = idee.map(i => `<div class="bg-white border border-zinc-200 rounded-2xl p-3">
+    <div class="flex justify-between gap-2"><h3 class="font-bold ${i.girato ? 'line-through text-zinc-400' : ''}">${esc(i.titolo_format)}</h3>
+      <button data-rimuovi="${esc(i.id)}" aria-label="Rimuovi" class="p-1 text-zinc-400">${icona('trash-2')}</button></div>
+    <p class="text-sm text-zinc-600 mt-1">${esc(i.gancio_visivo_e_verbale)}</p>
+    <input data-libro="${esc(i.id)}" value="${esc(i.libro || '')}" placeholder="Libro o argomento da abbinare" class="mt-2 w-full rounded-xl border border-zinc-200 px-3 py-2 text-base">
+    <div class="flex items-center justify-between mt-2">
+      <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" data-girato="${esc(i.id)}" ${i.girato ? 'checked' : ''} class="w-5 h-5 accent-green-700"> Girato ✅</label>
+      <button data-copia="${esc(i.id)}" class="flex items-center gap-1 text-sm font-semibold text-terracotta">${icona('copy')}<span>Copia</span></button>
+    </div></div>`).join('') || '<p class="text-zinc-500 text-sm">Ancora niente. Salva una scheda e la ritrovi qui.</p>';
+  icone();
+}
+
+async function copia(testo) {
+  try { await navigator.clipboard.writeText(testo); return true; }
+  catch (e) {
+    const area = document.createElement('textarea');
+    area.value = testo; document.body.appendChild(area); area.select();
+    const ok = document.execCommand('copy'); area.remove(); return ok;
+  }
+}
+
+function apriCassetto(aperto) {
+  $('cassetto').hidden = $('velo').hidden = !aperto;
+  document.body.style.overflow = aperto ? 'hidden' : '';
+  if (aperto) disegnaIdee();
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.filtro) { d.filtro === 'p' ? filtroP = d.valore : filtroT = d.valore; disegnaSchede(); }
+  if (d.copia) {
+    const s = trova(d.copia);
+    const ok = await copia(`GANCIO\n${s.gancio_visivo_e_verbale}\n\nCTA\n${s.cta_commenti}`);
+    const etichetta = b.querySelector('span'), prima = etichetta.textContent;
+    etichetta.textContent = ok ? 'Copiato ✓' : 'Copia non riuscita';
+    setTimeout(() => etichetta.textContent = prima, 1800);
+  }
+  if (d.salva) {
+    if (salvata(d.salva)) idee = idee.filter(i => i.id !== d.salva);
+    else idee.unshift({ ...trova(d.salva), libro: '', girato: false });
+    salva(); disegnaSchede();
+  }
+  if (d.rimuovi && confirm('Togliere questa idea?')) {
+    idee = idee.filter(i => i.id !== d.rimuovi); salva(); disegnaIdee(); disegnaSchede();
+  }
+});
+document.addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.libro) { idee.find(i => i.id === d.libro).libro = e.target.value; salva(); }
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.girato) { idee.find(i => i.id === d.girato).girato = e.target.checked; salva(); disegnaIdee(); }
+});
+$('cerca').addEventListener('input', disegnaSchede);
+$('apri').onclick = () => apriCassetto(true);
+$('chiudi').onclick = $('velo').onclick = () => apriCassetto(false);
+document.addEventListener('keydown', e => e.key === 'Escape' && apriCassetto(false));
+$('scarica').onclick = () => {
+  const testo = idee.map((i, n) => `${n + 1}. ${i.titolo_format} ${i.girato ? '[GIRATO]' : '[DA GIRARE]'}
+Libro/argomento: ${i.libro || '-'}
+Canale: ${i.piattaforma_focus}
+Gancio: ${i.gancio_visivo_e_verbale}
+Angolo: ${i.angolo_originale}
+CTA: ${i.cta_commenti}`).join('\n\n') || 'Nessuna idea salvata.';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([testo], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'scaletta-culturapulse.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+async function avvia() {
+  try {
+    const r = await fetch('trends.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    dati = await r.json();
+    if (!dati.polso_piattaforme || !dati.spunti_virali?.length) throw new Error('dati incompleti');
+  } catch (e) {
+    dati = JSON.parse($('riserva').textContent);
+    avvisa('Stai vedendo la copia di riserva (25/12/2026): non riesco a leggere i dati aggiornati.');
+  }
+  const quando = new Date(dati.last_updated);
+  $('data').textContent = 'Aggiornato ' + quando.toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  if (Date.now() - quando > 48 * 3600e3 && $('avviso').hidden) avvisa('I dati hanno più di due giorni: controlla l\'automazione su GitHub.');
+  disegnaRadar(); salva(); disegnaSchede();
+}
+avvia();
+</script>
+</body>
+</html>

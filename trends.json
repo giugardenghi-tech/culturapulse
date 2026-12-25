@@ -1,0 +1,152 @@
+{
+  "last_updated": "2026-12-25T10:00:00Z",
+  "polso_piattaforme": {
+    "instagram": {
+      "stato_trend": "Premiati originalità, condivisioni in privato e contenuti freschi (segnale indiretto, da guide di settore).",
+      "cosa_va": [
+        "Reel che viene voglia di mandare a un'amica: gli invii in DM sono un segnale di ranking forte",
+        "Contenuti originali e riconoscibili, caroselli compresi"
+      ],
+      "cosa_non_va": [
+        "Video ricaricati con il watermark di TikTok o CapCut",
+        "Immagini AI realistiche senza etichetta: dal 2 dicembre rischiano di non essere consigliate"
+      ]
+    },
+    "tiktok": {
+      "stato_trend": "Letture da vacanza: rom-com, thriller e cozy fantasy consigliati per le feste.",
+      "cosa_va": [
+        "Libri da divorare in due giorni sul divano",
+        "Il racconto dell'effetto emotivo di un finale, senza spoiler"
+      ],
+      "cosa_non_va": [
+        "Le solite classifiche di titoli BookTok già visti mille volte"
+      ]
+    },
+    "reddit": {
+      "stato_trend": "Nessun dato diretto: Reddit ha chiuso l'accesso anonimo ai propri contenuti.",
+      "cosa_va": [
+        "Da verificare a mano: le discussioni su r/Libri, dall'app",
+        "Ipotesi (non misurata): i bilanci di fine anno, delusioni comprese"
+      ],
+      "cosa_non_va": [
+        "Fidarsi di un 'trend Reddit' che nessuno ha letto davvero"
+      ]
+    },
+    "google_trends": {
+      "stato_trend": "Nessuna rilevazione nella scheda iniziale: arriverà con il primo aggiornamento automatico.",
+      "cosa_va": [
+        "Intanto, da Il Libraio: a Natale dominano autori italiani, thriller e gialli",
+        "Il libro-gioco Murdoku resta un fenomeno dell'anno"
+      ],
+      "cosa_non_va": [
+        "Forzare un libro dentro una notizia virale che non c'entra"
+      ]
+    }
+  },
+  "spunti_virali": [
+    {
+      "id": "seed-20261225-1",
+      "titolo_format": "Il Libro che ti hanno Regalato (e non avresti scelto)",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Storytelling Personale",
+      "origine_segnale": "Calendario: 25-31 dicembre + classifiche di Natale",
+      "potenziale_virale": "Alto - invita a raccontare la propria storia",
+      "perche_funziona": "Chi guarda ha appena scartato un regalo e si riconosce. Un libro donato parla di come gli altri ci vedono.",
+      "cosa_evitare": "Fare il solito unboxing con la lista dei titoli.",
+      "gancio_visivo_e_verbale": "Scarta a metà un pacco a forma di libro, fermati e guarda in camera. A schermo: 'Chi me l'ha regalato pensa che io sia così'.",
+      "angolo_originale": "Leggi il regalo come un ritratto: cosa dice di te, secondo chi l'ha scelto? Niente voto, solo interpretazione.",
+      "cta_commenti": "Qual è il libro regalato che vi ha fatto pensare 'ma allora non mi conosci'?"
+    },
+    {
+      "id": "seed-20261225-2",
+      "titolo_format": "Il Processo al Personaggio",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Classici Riletti",
+      "origine_segnale": "Ipotesi editoriale: riscoperta dei classici su BookTok",
+      "potenziale_virale": "Alto - divide il pubblico",
+      "perche_funziona": "Prendere parte è più facile che recensire. Il verdetto spinge a commentare e a mandare il video a chi la pensa diversamente.",
+      "cosa_evitare": "Riassumere la trama per un minuto prima di arrivare all'accusa.",
+      "gancio_visivo_e_verbale": "Batti un martelletto (o un libro) sul tavolo. Frase: 'Anna Karenina è imputata. E io sono l'accusa.'",
+      "angolo_originale": "Serie in due puntate: accusa e difesa. Il verdetto lo danno i commenti e lo annunci nel terzo video.",
+      "cta_commenti": "Colpevole o assolta? Una sola prova a sostegno."
+    },
+    {
+      "id": "seed-20261225-3",
+      "titolo_format": "Anti-Recensione in 15 secondi",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Bilanci di fine anno",
+      "potenziale_virale": "Alto - breve e rivedibile",
+      "perche_funziona": "Una delusione dichiarata sembra sincera tra tante liste entusiaste.",
+      "cosa_evitare": "Demolire l'autore o i lettori a cui è piaciuto.",
+      "gancio_visivo_e_verbale": "Chiudi di scatto il libro davanti alla camera. Frase: 'Non fa per te se...'",
+      "angolo_originale": "Tre motivi per NON leggerlo e uno per leggerlo lo stesso.",
+      "cta_commenti": "Quale libro amato da tutti avete mollato a metà?"
+    },
+    {
+      "id": "seed-20261225-4",
+      "titolo_format": "Il Finale senza Spoiler",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Segnale BookTok: video che raccontano l'effetto di un finale",
+      "potenziale_virale": "Alto - genera curiosità",
+      "perche_funziona": "L'informazione mancante trattiene lo sguardo: si sa cosa ha provocato il libro, non perché.",
+      "cosa_evitare": "Frasi generiche come 'mi ha distrutta' senza un gesto concreto.",
+      "gancio_visivo_e_verbale": "Primo piano sull'ultima pagina coperta con la mano. A schermo: 'Dopo pagina [numero] ho dovuto uscire di casa'. Usa solo se è successo davvero.",
+      "angolo_originale": "Mostra la traccia fisica lasciata dal libro: un appunto a margine, l'ora sul telefono, la tazza fredda.",
+      "cta_commenti": "Qual è l'ultimo finale dopo cui non siete riusciti a fare altro?"
+    },
+    {
+      "id": "seed-20261225-5",
+      "titolo_format": "Detective del Giallo",
+      "piattaforma_focus": "Storie & Community",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Classifiche: Murdoku e gialli italiani a Natale",
+      "potenziale_virale": "Medio-alto - interazione ripetuta",
+      "perche_funziona": "Indovinare coinvolge più che ascoltare un consiglio e fa tornare per la soluzione.",
+      "cosa_evitare": "Indizi impossibili o soluzione mai pubblicata.",
+      "gancio_visivo_e_verbale": "Disponi tre oggetti sul tavolo come prove. Frase: 'Tre indizi. Che romanzo è?'",
+      "angolo_originale": "Usa gialli che hai letto e crea un caso al giorno nelle storie, con classifica dei solutori.",
+      "cta_commenti": "Scrivete la soluzione: il primo che indovina sceglie il prossimo libro."
+    },
+    {
+      "id": "seed-20261225-6",
+      "titolo_format": "Cosa Vuol Dire 'Bestseller'",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Dietro le quinte Editoria",
+      "origine_segnale": "Il Libraio: classifiche di Natale 2026",
+      "potenziale_virale": "Medio - molto salvabile",
+      "perche_funziona": "Svela un meccanismo che tutti vedono e pochi conoscono.",
+      "cosa_evitare": "Citare cifre di vendita senza fonte.",
+      "gancio_visivo_e_verbale": "Prima slide: foto della pila all'ingresso di una libreria. Testo: 'Chi ha deciso che devi vedere proprio questi?'",
+      "angolo_originale": "Segui un libro dalla pila al tuo comodino, separando ciò che sai da ciò che supponi.",
+      "cta_commenti": "Scegliete mai un libro perché è in classifica? Siate sinceri."
+    },
+    {
+      "id": "seed-20261225-7",
+      "titolo_format": "Il Libro contro la Notizia",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Saggistica & Attualità",
+      "origine_segnale": "Dibattito di dicembre: etichette sui contenuti AI",
+      "potenziale_virale": "Medio - fa discutere",
+      "perche_funziona": "Offre un punto di vista lento su un tema che scorre veloce.",
+      "cosa_evitare": "Usare il libro come ornamento e dare un'opinione senza averlo letto.",
+      "gancio_visivo_e_verbale": "Affianca un libro allo schermo del telefono. Testo: 'Se è etichettato, smettiamo di crederci?'",
+      "angolo_originale": "Scegli un saggio o romanzo sul rapporto tra immagine e verità e porta una sola idea, con la pagina.",
+      "cta_commenti": "Vi fidate di più di una foto o di un racconto? Perché?"
+    },
+    {
+      "id": "seed-20261225-8",
+      "titolo_format": "La Libreria che Ero",
+      "piattaforma_focus": "Storie & Community",
+      "tematica": "Storytelling Personale",
+      "origine_segnale": "Passaggio al 2027",
+      "potenziale_virale": "Medio - crea legame",
+      "perche_funziona": "Il confronto tra chi si era e chi si è adesso invita a rispondere con il proprio.",
+      "cosa_evitare": "Elencare i buoni propositi di lettura con un numero da raggiungere.",
+      "gancio_visivo_e_verbale": "Sfila dallo scaffale un libro segnato dal tempo. Frase: 'A quindici anni credevo che questo parlasse di me.'",
+      "angolo_originale": "Rileggi una vecchia sottolineatura e rispondi a chi l'ha fatta.",
+      "cta_commenti": "Fotografate una vostra vecchia sottolineatura: la condividereste ancora?"
+    }
+  ]
+}
