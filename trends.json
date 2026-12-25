@@ -1,152 +1,194 @@
 {
-  "last_updated": "2026-12-25T10:00:00Z",
+  "last_updated": "2026-12-25T10:10:43Z",
   "polso_piattaforme": {
     "instagram": {
-      "stato_trend": "Premiati originalità, condivisioni in privato e contenuti freschi (segnale indiretto, da guide di settore).",
+      "stato_trend": "In fermento per i bilanci di fine anno e i consigli di lettura sotto l'albero, con un focus forte sui bestseller di stagione e i classici di atmosfera come le poesie sulla neve.",
       "cosa_va": [
-        "Reel che viene voglia di mandare a un'amica: gli invii in DM sono un segnale di ranking forte",
-        "Contenuti originali e riconoscibili, caroselli compresi"
+        "Post a carosello con raccolte tematiche di frasi letterarie e citazioni d'autore",
+        "Riflessioni personali sui libri letti durante le festività e guide ai regali editoriali"
       ],
       "cosa_non_va": [
-        "Video ricaricati con il watermark di TikTok o CapCut",
-        "Immagini AI realistiche senza etichetta: dal 2 dicembre rischiano di non essere consigliate"
+        "Contenuti promozionali troppo freddi o slegati dall'atmosfera intima del periodo"
       ]
     },
     "tiktok": {
-      "stato_trend": "Letture da vacanza: rom-com, thriller e cozy fantasy consigliati per le feste.",
+      "stato_trend": "Il BookTok italiano discute di romanzi brevi da finire tra le feste, listini bestseller di novembre e dicembre e il valore economico e culturale della community.",
       "cosa_va": [
-        "Libri da divorare in due giorni sul divano",
-        "Il racconto dell'effetto emotivo di un finale, senza spoiler"
+        "Consigli rapidi di romanzi brevi sotto le 200 pagine perfetti per le feste",
+        "Confronti tra saghe e fenomeni editoriali del momento"
       ],
       "cosa_non_va": [
-        "Le solite classifiche di titoli BookTok già visti mille volte"
+        "Recensioni didascaliche prive di un punto di vista autoriale forte"
       ]
     },
     "reddit": {
-      "stato_trend": "Nessun dato diretto: Reddit ha chiuso l'accesso anonimo ai propri contenuti.",
+      "stato_trend": "Ipotesi: Discussioni frammentate su edizioni speciali, classici rivisitati come Frankenstein e i trend legati ai formati di lettura digitali e agli e-reader.",
       "cosa_va": [
-        "Da verificare a mano: le discussioni su r/Libri, dall'app",
-        "Ipotesi (non misurata): i bilanci di fine anno, delusioni comprese"
+        "Approfondimenti su riscritture di classici della letteratura gotica o fantastica",
+        "Riflessioni sulle abitudini di lettura e sugli strumenti tecnologici per lettori forti"
       ],
       "cosa_non_va": [
-        "Fidarsi di un 'trend Reddit' che nessuno ha letto davvero"
+        "Post eccessivamente tecnici o slegati dall'esperienza pratica della lettura"
       ]
     },
     "google_trends": {
-      "stato_trend": "Nessuna rilevazione nella scheda iniziale: arriverà con il primo aggiornamento automatico.",
+      "stato_trend": "Trend dominati dalle festività, dalle notizie di attualità internazionale e dalle previsioni economiche, con una nicchia costante legata ai consigli di lettura tradizionali e alle novità editoriali.",
       "cosa_va": [
-        "Intanto, da Il Libraio: a Natale dominano autori italiani, thriller e gialli",
-        "Il libro-gioco Murdoku resta un fenomeno dell'anno"
+        "Connessioni tra temi di attualità generale e spunti letterari profondi",
+        "Ricerche su liste di libri per i buoni propositi dell'anno nuovo"
       ],
       "cosa_non_va": [
-        "Forzare un libro dentro una notizia virale che non c'entra"
+        "Tentativi forzati di legare la cronaca dura o la politica partitica ai libri"
       ]
     }
   },
   "spunti_virali": [
     {
-      "id": "seed-20261225-1",
-      "titolo_format": "Il Libro che ti hanno Regalato (e non avresti scelto)",
-      "piattaforma_focus": "Cross-posting IG + TikTok",
-      "tematica": "Storytelling Personale",
-      "origine_segnale": "Calendario: 25-31 dicembre + classifiche di Natale",
-      "potenziale_virale": "Alto - invita a raccontare la propria storia",
-      "perche_funziona": "Chi guarda ha appena scartato un regalo e si riconosce. Un libro donato parla di come gli altri ci vedono.",
-      "cosa_evitare": "Fare il solito unboxing con la lista dei titoli.",
-      "gancio_visivo_e_verbale": "Scarta a metà un pacco a forma di libro, fermati e guarda in camera. A schermo: 'Chi me l'ha regalato pensa che io sia così'.",
-      "angolo_originale": "Leggi il regalo come un ritratto: cosa dice di te, secondo chi l'ha scelto? Niente voto, solo interpretazione.",
-      "cta_commenti": "Qual è il libro regalato che vi ha fatto pensare 'ma allora non mi conosci'?"
-    },
-    {
-      "id": "seed-20261225-2",
-      "titolo_format": "Il Processo al Personaggio",
-      "piattaforma_focus": "Instagram Reels",
-      "tematica": "Classici Riletti",
-      "origine_segnale": "Ipotesi editoriale: riscoperta dei classici su BookTok",
-      "potenziale_virale": "Alto - divide il pubblico",
-      "perche_funziona": "Prendere parte è più facile che recensire. Il verdetto spinge a commentare e a mandare il video a chi la pensa diversamente.",
-      "cosa_evitare": "Riassumere la trama per un minuto prima di arrivare all'accusa.",
-      "gancio_visivo_e_verbale": "Batti un martelletto (o un libro) sul tavolo. Frase: 'Anna Karenina è imputata. E io sono l'accusa.'",
-      "angolo_originale": "Serie in due puntate: accusa e difesa. Il verdetto lo danno i commenti e lo annunci nel terzo video.",
-      "cta_commenti": "Colpevole o assolta? Una sola prova a sostegno."
-    },
-    {
-      "id": "seed-20261225-3",
-      "titolo_format": "Anti-Recensione in 15 secondi",
-      "piattaforma_focus": "Instagram Reels",
-      "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Bilanci di fine anno",
-      "potenziale_virale": "Alto - breve e rivedibile",
-      "perche_funziona": "Una delusione dichiarata sembra sincera tra tante liste entusiaste.",
-      "cosa_evitare": "Demolire l'autore o i lettori a cui è piaciuto.",
-      "gancio_visivo_e_verbale": "Chiudi di scatto il libro davanti alla camera. Frase: 'Non fa per te se...'",
-      "angolo_originale": "Tre motivi per NON leggerlo e uno per leggerlo lo stesso.",
-      "cta_commenti": "Quale libro amato da tutti avete mollato a metà?"
-    },
-    {
-      "id": "seed-20261225-4",
-      "titolo_format": "Il Finale senza Spoiler",
+      "id": "202612251010-1",
+      "titolo_format": "Perché leggiamo romanzi brevi quando abbiamo poco tempo",
       "piattaforma_focus": "Cross-posting IG + TikTok",
       "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Segnale BookTok: video che raccontano l'effetto di un finale",
-      "potenziale_virale": "Alto - genera curiosità",
-      "perche_funziona": "L'informazione mancante trattiene lo sguardo: si sa cosa ha provocato il libro, non perché.",
-      "cosa_evitare": "Frasi generiche come 'mi ha distrutta' senza un gesto concreto.",
-      "gancio_visivo_e_verbale": "Primo piano sull'ultima pagina coperta con la mano. A schermo: 'Dopo pagina [numero] ho dovuto uscire di casa'. Usa solo se è successo davvero.",
-      "angolo_originale": "Mostra la traccia fisica lasciata dal libro: un appunto a margine, l'ora sul telefono, la tazza fredda.",
-      "cta_commenti": "Qual è l'ultimo finale dopo cui non siete riusciti a fare altro?"
+      "origine_segnale": "Da Kawaguchi a Nothomb: 3 romanzi brevi sotto le 200 pagine da finire tra Vigilia e Santo Stefano - Libreriamo",
+      "potenziale_virale": "Alto",
+      "perche_funziona": "Intercetta il bisogno immediato del pubblico di trovare letture agili ma profonde durante le pause festive.",
+      "cosa_evitare": "Elencare i libri senza spiegare il valore specifico del formato breve.",
+      "gancio_visivo_e_verbale": "Inquadratura stretta su un libro sottile sfogliato lentamente. 'Hai due ore libere tra un pranzo e l'altro? Ecco perché dovresti smetterla di avere paura dei libri corti.'",
+      "angolo_originale": "Analizzare il romanzo breve non come un ripiego per chi non legge, ma come una forma d'arte che richiede una precisione chirurgica alla scrittura.",
+      "cta_commenti": "Qual è il libro più corto che ti ha distrutto emotivamente?"
     },
     {
-      "id": "seed-20261225-5",
-      "titolo_format": "Detective del Giallo",
-      "piattaforma_focus": "Storie & Community",
-      "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Classifiche: Murdoku e gialli italiani a Natale",
-      "potenziale_virale": "Medio-alto - interazione ripetuta",
-      "perche_funziona": "Indovinare coinvolge più che ascoltare un consiglio e fa tornare per la soluzione.",
-      "cosa_evitare": "Indizi impossibili o soluzione mai pubblicata.",
-      "gancio_visivo_e_verbale": "Disponi tre oggetti sul tavolo come prove. Frase: 'Tre indizi. Che romanzo è?'",
-      "angolo_originale": "Usa gialli che hai letto e crea un caso al giorno nelle storie, con classifica dei solutori.",
-      "cta_commenti": "Scrivete la soluzione: il primo che indovina sceglie il prossimo libro."
-    },
-    {
-      "id": "seed-20261225-6",
-      "titolo_format": "Cosa Vuol Dire 'Bestseller'",
-      "piattaforma_focus": "Caroselli IG",
-      "tematica": "Dietro le quinte Editoria",
-      "origine_segnale": "Il Libraio: classifiche di Natale 2026",
-      "potenziale_virale": "Medio - molto salvabile",
-      "perche_funziona": "Svela un meccanismo che tutti vedono e pochi conoscono.",
-      "cosa_evitare": "Citare cifre di vendita senza fonte.",
-      "gancio_visivo_e_verbale": "Prima slide: foto della pila all'ingresso di una libreria. Testo: 'Chi ha deciso che devi vedere proprio questi?'",
-      "angolo_originale": "Segui un libro dalla pila al tuo comodino, separando ciò che sai da ciò che supponi.",
-      "cta_commenti": "Scegliete mai un libro perché è in classifica? Siate sinceri."
-    },
-    {
-      "id": "seed-20261225-7",
-      "titolo_format": "Il Libro contro la Notizia",
+      "id": "202612251010-2",
+      "titolo_format": "I libri per i buoni propositi senza retorica",
       "piattaforma_focus": "Caroselli IG",
       "tematica": "Saggistica & Attualità",
-      "origine_segnale": "Dibattito di dicembre: etichette sui contenuti AI",
-      "potenziale_virale": "Medio - fa discutere",
-      "perche_funziona": "Offre un punto di vista lento su un tema che scorre veloce.",
-      "cosa_evitare": "Usare il libro come ornamento e dare un'opinione senza averlo letto.",
-      "gancio_visivo_e_verbale": "Affianca un libro allo schermo del telefono. Testo: 'Se è etichettato, smettiamo di crederci?'",
-      "angolo_originale": "Scegli un saggio o romanzo sul rapporto tra immagine e verità e porta una sola idea, con la pagina.",
-      "cta_commenti": "Vi fidate di più di una foto o di un racconto? Perché?"
+      "origine_segnale": "20 libri per chi è in cerca di buoni propositi per l’anno nuovo - Il Libraio",
+      "potenziale_virale": "Medio-Alto",
+      "perche_funziona": "Smonta la retorica tossica dei propositi di gennaio offrendo letture che stimolano una crescita reale e non performativa.",
+      "cosa_evitare": "Usare toni da manuale di self-help motivazionale aggressivo.",
+      "gancio_visivo_e_verbale": "Primo piano con tazza di tè fumante. 'Basta con la lista dei buoni propositi imposibili. Leggiamo questi tre libri per capire come cambiare davvero prospettiva.'",
+      "angolo_originale": "Selezionare saggistica e narrativa che parlano di fallimento e stasi come momenti necessari di evoluzione.",
+      "cta_commenti": "Qual è l'unico proposito a cui tieni davvero per il prossimo anno?"
     },
     {
-      "id": "seed-20261225-8",
-      "titolo_format": "La Libreria che Ero",
+      "id": "202612251010-3",
+      "titolo_format": "La poesia d'inverno oltre i cliché scolastici",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Classici Riletti",
+      "origine_segnale": "Frasi sulla neve, alcune tra le più belle tratte dalla letteratura - Il Libraio",
+      "potenziale_virale": "Medio",
+      "perche_funziona": "Riporta la poesia contemporanea e del Novecento al centro dell'attenzione estetica visiva della piattaforma.",
+      "cosa_evitare": "Leggere i versi con enfasi eccessiva o teatrale.",
+      "gancio_visivo_e_verbale": "Inquadratura della finestra con luce fredda invernale. 'La neve in letteratura non è mai solo metefora di purezza, e ce lo dimostrano questi poeti del Novecento.'",
+      "angolo_originale": "Accostare la crudezza di certi versi invernali all'idea edulcorata che abbiamo del Natale e del freddo.",
+      "cta_commenti": "Quale verso di poesia associ immediatamente all'inverno?"
+    },
+    {
+      "id": "202612251010-4",
+      "titolo_format": "Il valore nascosto dei bestseller di Natale",
       "piattaforma_focus": "Storie & Community",
+      "tematica": "Dietro le quinte Editoria",
+      "origine_segnale": "Valentino Rossi e Donato Carrisi: ecco i libri bestseller del Natale 2026 - Il Libraio",
+      "potenziale_virale": "Medio",
+      "perche_funziona": "Offre un'analisi lucida e non snob del mercato editoriale durante il periodo di massimo acquisto dell'anno.",
+      "cosa_evitare": "Assumere un atteggiamento elitario o svalutare i gusti del grande pubblico.",
+      "gancio_visivo_e_verbale": "Sondaggio in storie con le coperture dei libri più venduti del momento e la domanda: 'Li avete trovati sotto l'albero?'",
+      "angolo_originale": "Spiegare come i grandi nomi editoriali della stagione tengano in piedi l'intera filiera permettendo la pubblicazione di libri di nicchia.",
+      "cta_commenti": "Rispondi nel box: quale bestseller di Natale hai regalato o ricevuto?"
+    },
+    {
+      "id": "202612251010-5",
+      "titolo_format": "Se Frankenstein fosse stato bello: il mito della bellezza nel gotico",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Classici Riletti",
+      "origine_segnale": "What If Frankenstein’s Monster Was Beautiful? - Ginger Nuts of Horror",
+      "potenziale_virale": "Medio-Alto",
+      "perche_funziona": "Ribalta un tropo narrativo classico costringendo lo spettatore a riconsiderare i temi morali dell'opera originale.",
+      "cosa_evitare": "Rendere la disamina accademica e noiosa.",
+      "gancio_visivo_e_verbale": "Primo piano in penombra con copertina classica in mano. 'E se il mostro di Frankenstein fosse stato bellissimo? Cambierebbe tutto il senso del romanzo di Mary Shelley.'",
+      "angolo_originale": "Analizzare come il pregiudizio estetico nella società moderna rifletta esattamente il modo in cui i personaggi trattano la creatura.",
+      "cta_commenti": "La bellezza esteriore condiziona ancora il modo in cui giudichiamo le persone nei libri?"
+    },
+    {
+      "id": "202612251010-6",
+      "titolo_format": "Le vite ordinarie in cerca di riscatto nei romanzi contemporanei",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "“Ossigeno” di Andrew Miller: in un momento storico di inazione, una storia di vite ordinarie in cerca di riscatto - Il Libraio",
+      "potenziale_virale": "Medio",
+      "perche_funziona": "Dà voce a lettori stanchi di trame ipercinetiche che cercano personaggi realistici in cui rispecchiarsi.",
+      "cosa_evitare": "Riassumere la trama per intero senza concentrarsi sul tema chiave.",
+      "gancio_visivo_e_verbale": "Carosello con slide minimaliste e citazioni fulminanti tratte da romanzi incentrati sull'ordinario.",
+      "angolo_originale": "Celebrare la quiete e l'immobilità apparente come spazi narrativi potentissimi nella narrativa contemporanea.",
+      "cta_commenti": "Preferisci storie piene di colpi di scena o racconti di vita quotidiana?"
+    },
+    {
+      "id": "202612251010-7",
+      "titolo_format": "Come la tecnologia sta cambiando il modo in cui leggiamo davvero",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Saggistica & Attualità",
+      "origine_segnale": "The 10 best e-readers of 2026: I compare Kindle, Kobo, and iPad - Mashable",
+      "potenziale_virale": "Medio",
+      "perche_funziona": "Tocca un dibatto trasversale e molto sentito tra puristi della carta e sostenitori del digitale.",
+      "cosa_evitare": "Fare una recensione tecnica di gadget tecnologici fuori contesto.",
+      "gancio_visivo_e_verbale": "Inquadratura che mostra e-reader e libro cartaceo affiancati. 'La guerra tra carta e digitale è finita, ma il modo in cui consumiamo le storie è cambiato per sempre.'",
+      "angolo_originale": "Esaminare l'impatto psicologico della lettura su schermo rispetto alla memorizzazione e alla profondità emotiva.",
+      "cta_commenti": "Da che parte stai: solo carta o convertito al digitale?"
+    },
+    {
+      "id": "202612251010-8",
+      "titolo_format": "Perché BookTok ha cambiato per sempre il mercato editoriale",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
       "tematica": "Storytelling Personale",
-      "origine_segnale": "Passaggio al 2027",
-      "potenziale_virale": "Medio - crea legame",
-      "perche_funziona": "Il confronto tra chi si era e chi si è adesso invita a rispondere con il proprio.",
-      "cosa_evitare": "Elencare i buoni propositi di lettura con un numero da raggiungere.",
-      "gancio_visivo_e_verbale": "Sfila dallo scaffale un libro segnato dal tempo. Frase: 'A quindici anni credevo che questo parlasse di me.'",
-      "angolo_originale": "Rileggi una vecchia sottolineatura e rispondi a chi l'ha fatta.",
-      "cta_commenti": "Fotografate una vostra vecchia sottolineatura: la condividereste ancora?"
+      "origine_segnale": "BookTok Has Changed One Element Of Publishing Forever - ScreenRant",
+      "potenziale_virale": "Alto",
+      "perche_funziona": "Permette alla creator di posizionarsi come osservatrice lucida e consapevole del proprio settore di appartenenza.",
+      "cosa_evitare": "Cadere nella polemica sterile contro le case editrici o i lettori occasionali.",
+      "gancio_visivo_e_verbale": "Creator alla scrivania con catasta di libri disordinata. 'Lavorare con i libri oggi significa fare i conti con un algoritmo che decide cosa ameremo domani.'",
+      "angolo_originale": "Riflettere su come il passaparola digitale abbia tolto il monopolio della critica letteraria tradizionale restituendolo ai lettori.",
+      "cta_commenti": "Quanto influisce TikTok sui libri che compri?"
     }
-  ]
+  ],
+  "fonti": [
+    {
+      "nome": "Social Media Today",
+      "fronte": "instagram",
+      "titoli": 10
+    },
+    {
+      "nome": "News: Instagram Reels",
+      "fronte": "instagram",
+      "titoli": 0
+    },
+    {
+      "nome": "News: Bookstagram",
+      "fronte": "instagram",
+      "titoli": 0
+    },
+    {
+      "nome": "News: BookTok Italia",
+      "fronte": "tiktok",
+      "titoli": 9
+    },
+    {
+      "nome": "News: BookTok estero",
+      "fronte": "tiktok",
+      "titoli": 12
+    },
+    {
+      "nome": "News: comunità di lettori su Reddit",
+      "fronte": "reddit",
+      "titoli": 12
+    },
+    {
+      "nome": "Google Trends Italia",
+      "fronte": "google_trends",
+      "titoli": 10
+    },
+    {
+      "nome": "Il Libraio",
+      "fronte": "editoria",
+      "titoli": 9
+    }
+  ],
+  "modello": "gemini-3.5-flash-lite"
 }
