@@ -1,151 +1,151 @@
 {
-  "last_updated": "2026-12-26T08:15:38Z",
+  "last_updated": "2026-12-27T08:17:04Z",
   "polso_piattaforme": {
     "instagram": {
-      "stato_trend": "Trend stabili orientati ai formati verticali e ai caroselli di approfondimento culturale, con grande attenzione ai libri brevi e alle letture festive.",
+      "stato_trend": "Segnali organici deboli nelle fonti di oggi, dominate da novità tecniche Meta sulla monetizzazione; nell'ecosistema editoriale tiene la riflessione sulle letture festive.",
       "cosa_va": [
-        "Consigli di lettura rapidi e tematici per le feste",
-        "Riflessioni sui classici e letteratura contemporanea di successo"
+        "Caroselli tematici curati che offrono una bussola tra i consigli letterari di fine anno.",
+        "Reel sintetici che analizzano singole scelte di stile o incipit senza tecnicismi eccessivi."
       ],
       "cosa_non_va": [
-        "Video troppo lunghi senza un gancio forte nei primi secondi"
+        "Format promozionali asettici che rimandano a link esterni senza dare valore immediato nel post."
       ]
     },
     "tiktok": {
-      "stato_trend": "Forte fermento su BookTok con classifiche di romanzi brevi, romance natalizi e thriller virali da smaltire in pochi giorni.",
+      "stato_trend": "Segnali diretti non presenti nel monitoraggio odierno; mancano dati di fruizione interna specifici per il mercato italiano.",
       "cosa_va": [
-        "Classifiche mirate per letture veloci sotto le duecento pagine",
-        "Riscoperta di classici e saggi agili"
+        "Ipotesi: video a camera fissa che condividono impressioni sincere e senza filtri sui libri regalati a Natale.",
+        "Ipotesi: sfide di lettura rapide incentrate sul superamento del blocco del lettore prima di Capodanno."
       ],
       "cosa_non_va": [
-        "Eccesso di contenuti ripetitivi senza un punto di vista originale"
+        "Ipotesi: recensioni accademiche strutturate come riassunti scolastici privi di un punto di vista originale."
       ]
     },
     "reddit": {
-      "stato_trend": "Ipotesi: discussioni vivaci ma non direttamente accessibili, concentrate su grandi ritorni editoriali e rivisitazioni di classici della narrativa.",
+      "stato_trend": "Piattaforma non accessibile direttamente nei dati raccolti; non è possibile verificare lo stato delle conversazioni.",
       "cosa_va": [
-        "Analisi di personaggi iconici e riscritture originali",
-        "Confronti tra opere letterarie e adattamenti televisivi"
+        "Ipotesi: confronti analitici sulla qualità delle traduzioni italiane e sul lavoro redazionale dei testi.",
+        "Ipotesi: discussioni critiche su opere celebrate dalle classifiche di vendita natalizie."
       ],
       "cosa_non_va": [
-        "Thread dispersivi privi di una sintesi chiara per chi crea contenuti"
+        "Ipotesi: interventi sbrigativi o tentativi di autopromozione privi di argomentazioni testuali solide."
       ]
     },
     "google_trends": {
-      "stato_trend": "Ricerche legate al dibattito sulle nuove serie tratte da grandi saghe letterarie e ai bestseller editoriali del periodo.",
+      "stato_trend": "I termini caldi riflettono quasi esclusivamente sport invernale, calcio e inchieste di cronaca, con assenza di picchi spontanei legati ai libri.",
       "cosa_va": [
-        "Curiosità e confronti legati a saghe letterarie molto discusse",
-        "Approfondimenti su autrici e autori in cima alle classifiche"
+        "Ipotesi: collegamenti narrativi tra il clima invernale di fine dicembre e romanzi d'ambientazione montana o nevosa.",
+        "Ipotesi: approfondimenti sul genere del giornalismo investigativo narrativo stimolati dall'attenzione per le inchieste."
       ],
       "cosa_non_va": [
-        "Argomenti di cronaca dura e politica slegati dal mondo della cultura"
+        "Ipotesi: forzature volte a legare temi letterari a eventi sportivi contingenti o fatti di cronaca nera."
       ]
     }
   },
   "spunti_virali": [
     {
-      "id": "202612260815-1",
-      "titolo_format": "Il romanzo lampo: tre libri sotto le 200 pagine da finire in un pomeriggio",
-      "piattaforma_focus": "Cross-posting IG + TikTok",
-      "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Notizie BookTok Italia e Libreriamo sui romanzi brevi sotto le 200 pagine da finire durante le feste",
-      "potenziale_virale": "Alto",
-      "perche_funziona": "Intercetta il bisogno di lettura rapida e gratificante senza l'impegno di volumi mastodontici.",
-      "cosa_evitare": "Elencare i libri senza spiegare esattamente che tipo di impatto emotivo lasciano.",
-      "gancio_visivo_e_verbale": "Mostri un libro sottilissimo tenuto tra due dita e dici: Se hai tre ore libere e zero voglia di concentrazione, leggi questo.",
-      "angolo_originale": "Invece del classico consiglio, misuri il valore del libro in base al tipo di vuoto che ti lascia dentro alla fine.",
-      "cta_commenti": "Qual è il libro più corto che ti ha distrutto di più?"
-    },
-    {
-      "id": "202612260815-2",
-      "titolo_format": "Ritorno a Hogwarts: cosa perdiamo quando un classico contemporaneo viene rifatto?",
-      "piattaforma_focus": "Instagram Reels",
-      "tematica": "Saggistica & Attualità",
-      "origine_segnale": "Google Trends Italia e Il Libraio sulla nuova serie TV di Harry Potter firmata HBO",
-      "potenziale_virale": "Molto alto",
-      "perche_funziona": "Sfrutta un dibattito di massa per spostare l'attenzione sul rapporto tra immaginario cartaceo e trasposizione televisiva.",
-      "cosa_evitare": "Prendere posizioni tossiche o scadere nelle polemiche sterili sul cast.",
-      "gancio_visivo_e_verbale": "Tieni in mano il primo volume della saga e dici: Hanno deciso di rifare tutto da capo, ma avevamo davvero bisogno di un nuovo Harry Potter?",
-      "angolo_originale": "Analizzi il concetto di nostalgia preventiva e perché fatichiamo ad accettare nuove versioni delle storie con cui siamo cresciuti.",
-      "cta_commenti": "Guarderai la serie o per te la storia finisce con i libri originali?"
-    },
-    {
-      "id": "202612260815-3",
-      "titolo_format": "Il thriller perfetto per chi odia i thriller prevedibili",
-      "piattaforma_focus": "Cross-posting IG + TikTok",
-      "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Segnalazioni BookTok su thriller virali da leggere durante le feste",
-      "potenziale_virale": "Medio-alto",
-      "perche_funziona": "Fa leva sulla curiosità immediata degli appassionati di genere in cerca diplot twist genuini.",
-      "cosa_evitare": "Fare spoiler non richiesti sulla trama o sul finale.",
-      "gancio_visivo_e_verbale": "Fai vedere la copertina di un thriller di Freida McFadden o Holly Jackson e dici: Ho indovinato il colpevole a pagina cinquanta eppure sono rimasta incollata fino all'ultima riga.",
-      "angolo_originale": "Valuti il libro non per la sua perfezione letteraria, ma per la sua efficacia come macchina da sonno rubato.",
-      "cta_commenti": "Qual è l'ultimo thriller che ti ha fregato davvero?"
-    },
-    {
-      "id": "202612260815-4",
-      "titolo_format": "La poesia del Novecento che nessuno ha il coraggio di aprire",
-      "piattaforma_focus": "Caroselli IG",
-      "tematica": "Classici Riletti",
-      "origine_segnale": "Articolo de Il Libraio sui 25 poeti italiani del Novecento da leggere assolutamente",
-      "potenziale_virale": "Medio",
-      "perche_funziona": "Nobilitazione di un genere percepito come ostico, reso accessibile tramite estratti folgoranti.",
-      "cosa_evitare": "Usare toni accademici o cattedratici.",
-      "gancio_visivo_e_verbale": "Mostri una raccolta di poesia con pagine segnate da post-it e dici: La poesia italiana del Novecento non è una tortura scolastica, è solo scritta nella lingua giusta.",
-      "angolo_originale": "Selezioni versi nati per descrivere stati d'animo quotidiani che sembrano scritti ieri.",
-      "cta_commenti": "Quale poeta ti è stato antipatico a scuola e hai rivalutato da grande?"
-    },
-    {
-      "id": "202612260815-5",
-      "titolo_format": "Dal romanzo allo schermo: perché certe pagine non diventano mai film decenti",
-      "piattaforma_focus": "Instagram Reels",
-      "tematica": "Narrativa & Romanzi",
-      "origine_segnale": "Notizia de Il Libraio sul film tratto dal bestseller di Valérie Perrin 'Cambiare l'acqua ai fiori'",
-      "potenziale_virale": "Medio-alto",
-      "perche_funziona": "Tocca il tema eterno e divisivo della trasposizione cinematografica di libri amati morbosamente.",
-      "cosa_evitare": "Dire che il libro è sempre e comunque superiore senza argomentare il linguaggio visivo.",
-      "gancio_visivo_e_verbale": "Inquadri la copia del libro e dici: Quando un romanzo vive tutto nella testa dei personaggi, portarlo al cinema diventa un atto di coraggio (o un disastro).",
-      "angolo_originale": "Ti chiedi cosa resti dell'esperienza di lettura intima quando la faccia dei protagonisti viene decisa da un regista.",
-      "cta_commenti": "Quale adattamento cinematografico ha rovinato il vostro libro preferito?"
-    },
-    {
-      "id": "202612260815-6",
-      "titolo_format": "La libreria ideale: come arredare lo spazio di lettura perfetto senza spendere una fortuna",
-      "piattaforma_focus": "Storie & Community",
-      "tematica": "Storytelling Personale",
-      "origine_segnale": "Segnalazioni BookTok estero sui cozy reading nook e sedie da lettura",
-      "potenziale_virale": "Medio",
-      "perche_funziona": "Risponde all'estetica molto amata della 'safe space' letteraria e della cura del proprio tempo.",
-      "cosa_evitare": "Promuovere consumismo sfrenato o prodotti inarrivabili.",
-      "gancio_visivo_e_verbale": "Inquadri il tuo angolo lettura con una tazza fumante e dici: Non ti serve una poltrona da mille euro per creare il rifugio perfetto.",
-      "angolo_originale": "Mostri come la psicologia dello spazio influenzi la nostra capacità di immerurseerci in un libro.",
-      "cta_commenti": "Qual è il dettaglio irrinunciabile del vostro angolo lettura?"
-    },
-    {
-      "id": "202612260815-7",
-      "titolo_format": "Se i mostri dei classici avessero un cuore: rileggere Frankenstein oggi",
-      "piattaforma_focus": "Caroselli IG",
-      "tematica": "Classici Riletti",
-      "origine_segnale": "Notizie da Reddit e blog letterari su rivisitazioni e riflessioni su Frankenstein",
-      "potenziale_virale": "Medio-alto",
-      "perche_funziona": "Ribalta la prospettiva su un'icona gotica trasformandola in una riflessione moderna sulla diversità.",
-      "cosa_evitare": "Farlo sembrare un saggio filosofico noioso.",
-      "gancio_visivo_e_verbale": "Scorri le slide mostrando la copertina e scrivi: E se il vero mostro in Frankenstein fossimo noi che guardiamo?",
-      "angolo_originale": "Analizzi la creatura non come un orrore scientifico, ma come il primo grande emarginato della letteratura moderna.",
-      "cta_commenti": "Qual è il cattivo della letteratura che in fondo avete capito di più?"
-    },
-    {
-      "id": "202612260815-8",
-      "titolo_format": "Il business del regalo letterario: cosa dicono i libri più venduti di questo Natale",
+      "id": "202612270817-1",
+      "titolo_format": "Scommessa d'Esordio: l'incipit che convince o respinge",
       "piattaforma_focus": "Instagram Reels",
       "tematica": "Dietro le quinte Editoria",
-      "origine_segnale": "Articolo de Il Libraio sui bestseller di Natale 2026 tra Valentino Rossi e Donato Carrisi",
-      "potenziale_virale": "Medio",
-      "perche_funziona": "Analizza con ironia e lucidità cosa sceglie il pubblico italiano quando deve fare (o farsi) un regalo sicuro.",
-      "cosa_evitare": "Giudicare i gusti di chi compra libri commerciali.",
-      "gancio_visivo_e_verbale": "Mostri i libri in cima alle classifiche natalizie e dici: Sotto l'albero quest'anno abbiamo messo due cose: la velocità e il brivido.",
-      "angolo_originale": "Osservi come i volti noti dello sport e i maestri del thriller occupino stabilmente lo stesso spazio emotivo nelle feste degli italiani.",
-      "cta_commenti": "Avete regalato libri a Natale o avete fallito la missione?"
+      "origine_segnale": "Il Libraio: In anteprima 55 libri d’esordio italiani di cui si parlerà nel 2027",
+      "potenziale_virale": "Medio-alto: attiva la curiosità verso le novità editoriali future e mette alla prova il senso critico del lettore.",
+      "perche_funziona": "Coinvolge il pubblico nel ruolo di editor mettendo alla prova la tenuta delle prime righe di un testo inedito.",
+      "cosa_evitare": "Dare giudizi stroncatori immotivati o rivelare elementi di trama oltre la prima pagina.",
+      "gancio_visivo_e_verbale": "Inquadratura ravvicinata sulla prima pagina di un volume coperta da un cartoncino che scorre verso il basso. 'Se un romanzo d'esordio non vi prende entro le prime dieci righe, voi gli date una seconda possibilità?'",
+      "angolo_originale": "Analizzare il ritmo sintattico e la voce narrante dell'autore emergente anziché limitarsi alla presentazione biografica.",
+      "cta_commenti": "Vi basterebbero queste prime righe per continuare a leggere o lo rimettereste sullo scaffale?"
+    },
+    {
+      "id": "202612270817-2",
+      "titolo_format": "La Mappa della Neve: romanzi dove il gelo è un personaggio",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Il Libraio: Frasi sulla neve, alcune tra le più belle tratte dalla letteratura",
+      "potenziale_virale": "Medio: si inserisce nel contesto climatico di fine anno offrendo spunti visivi e ambientazioni immersive.",
+      "perche_funziona": "Tratta l'inverno come forza motrice della trama e conflitto psicologico, andando oltre il cliché delle citazioni decorative.",
+      "cosa_evitare": "Compilare un elenco di frasi a effetto senza contestualizzare il ruolo narrativo dell'isolamento.",
+      "gancio_visivo_e_verbale": "Prima slide con una finestra appannata e tre dorsi di libri visibili in trasparenza, tra cui 'Le otto montagne' di Paolo Cognetti. 'Quando l'inverno smette di fare atmosfera e decide il destino dei protagonisti.'",
+      "angolo_originale": "Mostrare come il freddo estremo modifichi le scelte morali dei personaggi in tre tradizioni letterarie diverse.",
+      "cta_commenti": "Qual è il libro che vi ha fatto percepire davvero il freddo durante la lettura?"
+    },
+    {
+      "id": "202612270817-3",
+      "titolo_format": "L'Audiolibro alla Prova: recitazione contro sintesi vocale",
+      "piattaforma_focus": "Cross-posting IG + TikTok",
+      "tematica": "Saggistica & Attualità",
+      "origine_segnale": "Il Libraio: YouTube punta su libri e audiolibri",
+      "potenziale_virale": "Alto: stimola il dibattito sulla fruizione audio e sui limiti emotivi delle tecnologie artificiali.",
+      "perche_funziona": "L'ascolto comparato di pochi secondi rende evidente a chiunque la differenza di respiro e modulazione.",
+      "cosa_evitare": "Prendere posizioni nostalgiche generiche senza far ascoltare esempi audio oggettivi.",
+      "gancio_visivo_e_verbale": "Creator con cuffie al collo che preme play su due file audio a confronto. 'Ho ascoltato lo stesso identico passaggio letto da un attore e da una voce sintetica: sentite dove si perde il senso?'",
+      "angolo_originale": "Analizzare il valore della pausa e del cambio di registro come scelte interpretative irriproducibili da un algoritmo.",
+      "cta_commenti": "Riuscireste ad ascoltare un intero romanzo narrato da una voce artificiale?"
+    },
+    {
+      "id": "202612270817-4",
+      "titolo_format": "Bestseller sotto Esame: l'ingranaggio del colpo di scena",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Narrativa & Romanzi",
+      "origine_segnale": "Il Libraio: Valentino Rossi e Donato Carrisi: ecco i libri bestseller del Natale 2026",
+      "potenziale_virale": "Medio-alto: incuriosisce sia chi divora thriller commerciali sia chi studia le tecniche di scrittura.",
+      "perche_funziona": "Smonta i trucchi di suspense di un grande successo editoriale senza assumere un tono di superiorità intellettuale.",
+      "cosa_evitare": "Rivelare l'identità del colpevole o deridere le preferenze del pubblico di massa.",
+      "gancio_visivo_e_verbale": "Creator che tiene in mano una copia di un romanzo di Carrisi aprendola su una pagina piena di post-it colorati. 'Cosa rende così difficile chiudere un thriller natalizio anche quando ci accorgiamo che ci sta portando fuori strada?'",
+      "angolo_originale": "Evidenziare come la distribuzione strategica di false piste guidi l'attenzione del lettore capitolo per capitolo.",
+      "cta_commenti": "Preferite intuire il finale a metà storia o farvi spiazzare del tutto nell'ultimo capitolo?"
+    },
+    {
+      "id": "202612270817-5",
+      "titolo_format": "L'Inchiesta Narrata: quando la cronaca diventa grande saggistica",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Saggistica & Attualità",
+      "origine_segnale": "Google Trends Italia: inchiesta",
+      "potenziale_virale": "Medio: intercetta l'interesse verso i retroscena di cronaca trasformandoli in percorsi di lettura rigorosi.",
+      "perche_funziona": "Propone ai lettori saggi investigativi che uniscono l'accuratezza documentale alla forza drammatica del romanzo.",
+      "cosa_evitare": "Esprimere giudizi su vicende giudiziarie in corso o avallare teorie prive di riscontri storici.",
+      "gancio_visivo_e_verbale": "Slide d'apertura sobria che accosta un faldone d'archivio al volume 'A sangue freddo' di Truman Capote. 'Tre libri nati da inchieste reali che si leggono con la tensione emotiva di un romanzo.'",
+      "angolo_originale": "Esaminare il confine deontologico tra la fedeltà al documento e l'uso di tecniche narrative per dare voce ai testimoni.",
+      "cta_commenti": "Qual è il libro d'inchiesta che vi ha tenuti svegli la notte per la forza dei fatti raccontati?"
+    },
+    {
+      "id": "202612270817-6",
+      "titolo_format": "Riletture a Mente Fredda: il classico che abbiamo capito male sui banchi",
+      "piattaforma_focus": "Instagram Reels",
+      "tematica": "Classici Riletti",
+      "origine_segnale": "Ipotesi editoriale",
+      "potenziale_virale": "Molto alto: intercetta il desiderio diffuso di riscatto culturale rispetto alle letture obbligate dell'adolescenza.",
+      "perche_funziona": "Rivalutare un autore classico fuori dall'ansia del voto permette di riscoprirne la carica provocatoria.",
+      "cosa_evitare": "Adottare toni didascalici o ripetere le consuete sintesi manualistiche.",
+      "gancio_visivo_e_verbale": "Creator seduta alla scrivania che posa con decisione 'I Malavoglia' di Verga guardando l'obiettivo. 'A scuola ce lo hanno spiegato come un monumento alla rassegnazione, ma c'è un tema economico spietato che parla proprio di noi.'",
+      "angolo_originale": "Leggere il romanzo verghiano come un'analisi cruda del debito e della vulnerabilità sociale, distaccandosi dall'interpretazione puramente nostalgica.",
+      "cta_commenti": "Quale libro imposto a scuola avete rivalutato solo una volta diventati adulti?"
+    },
+    {
+      "id": "202612270817-7",
+      "titolo_format": "Il Cimitero dei Segnalibri: i romanzi che non finiremo entro l'anno",
+      "piattaforma_focus": "Storie & Community",
+      "tematica": "Storytelling Personale",
+      "origine_segnale": "Ipotesi editoriale",
+      "potenziale_virale": "Medio: alleggerisce la pressione delle sfide di lettura annuali con un approccio empatico e realistico.",
+      "perche_funziona": "Normalizzare i libri lasciati a metà genera sollievo e rafforza il legame autentico con la community.",
+      "cosa_evitare": "Alimentare il senso di colpa per gli obiettivi di lettura non raggiunti durante l'anno.",
+      "gancio_visivo_e_verbale": "Inquadratura del comodino con tre libri i cui segnalibri spuntano esattamente a metà volume. 'Mancano quattro giorni al nuovo anno: vogliamo ammettere serenamente quali libri non riusciremo a finire?'",
+      "angolo_originale": "Distinguere tra l'abbandono consapevole di un libro non adatto a noi e la pausa necessaria in attesa del momento giusto.",
+      "cta_commenti": "Scrivetemi nei messaggi il titolo che vi osserva dal comodino e che rinvierete ufficialmente all'anno prossimo."
+    },
+    {
+      "id": "202612270817-8",
+      "titolo_format": "Cosa Cerca Chi Cerca un Libro: oltre le risposte sintetiche",
+      "piattaforma_focus": "Caroselli IG",
+      "tematica": "Dietro le quinte Editoria",
+      "origine_segnale": "Social Media Today: Google says AI overviews are eating into referral traffic",
+      "potenziale_virale": "Medio: parla a chi ama il rito della ricerca letteraria e teme l'omologazione delle raccomandazioni automatiche.",
+      "perche_funziona": "Valorizza la serendipità dell'esplorazione fisica rispetto alla prevedibilità dei filtri di ricerca digitali.",
+      "cosa_evitare": "Perdersi in spiegazioni tecniche sui motori di ricerca che allontanano l'interesse della lettrice comune.",
+      "gancio_visivo_e_verbale": "Prima slide che mostra una schermata di ricerca sintetica affiancata a una pila disordinata di volumi usati. 'Se un algoritmo può riassumere qualsiasi trama, come facciamo a imbatterci nel libro che non sapevamo di volere?'",
+      "angolo_originale": "Riflettere sul valore dell'errore e del vagabondare a vuoto tra gli scaffali come metodo insostituibile di scoperta culturale.",
+      "cta_commenti": "Il vostro libro più bello di quest'anno lo avete trovato perché lo cercavate o per puro caso?"
     }
   ],
   "fonti": [
@@ -157,32 +157,32 @@
     {
       "nome": "News: Instagram Reels",
       "fronte": "instagram",
-      "titoli": 12
+      "titoli": 0
     },
     {
       "nome": "News: Instagram creator (estero)",
       "fronte": "instagram",
-      "titoli": 12
+      "titoli": 0
     },
     {
       "nome": "News: Bookstagram",
       "fronte": "instagram",
-      "titoli": 6
+      "titoli": 0
     },
     {
       "nome": "News: BookTok Italia",
       "fronte": "tiktok",
-      "titoli": 6
+      "titoli": 0
     },
     {
       "nome": "News: BookTok estero",
       "fronte": "tiktok",
-      "titoli": 12
+      "titoli": 0
     },
     {
       "nome": "News: comunità di lettori su Reddit",
       "fronte": "reddit",
-      "titoli": 12
+      "titoli": 0
     },
     {
       "nome": "Google Trends Italia",
@@ -227,214 +227,40 @@
       "url": "https://www.socialmediatoday.com/news/meta-will-scan-muse-interactions-for-ad-targeting-data/886651/"
     },
     {
-      "fronte": "instagram",
-      "fonte": "News: Instagram Reels",
-      "titolo": "Instagram Reels \"At Home\" - Camera di commercio di Torino",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBFN0J6XzNUazBhalVKbDRsQWRBc2FkVUxLT193ckJJMkxBLW9jT082SW5vMHFYdUdPbDNnQllQOWNTUkVtbFBsLS1fc0piREkxaGp1dUFaRjdieE5w?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram Reels",
-      "titolo": "Come usare i reel Instagram: aumenta crescita e interazioni - Shopify",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB5UnJCeWlvSENoOHpkdjRNeEt4cEllNS1XY2RNMlU5dGVXLXIxWXV3QWozS1RZSVlCREVvSFdoT1haWlZTLWstWmRWbUhOd3IzdHp2VG85Rlg5RFE?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram Reels",
-      "titolo": "94th Oscars x Meta Reels Content Partnership - Academy of Motion Picture Arts and Sciences",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQY3dSWUprWW16bFJNRVBrdjFLcnZxazlzQXF1Y2loSzV6Y2FIXzlEdjV6RTVqT2tXV2dSSFZVak55c0M3Y1E3NFd2M1RkZXhFcmpRT29BcnBkamlXcEIzWTlxYkRMN2diZllFV2d5SG1sYXlqTDQ3cHJQbHoxdDU5Z002bw?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram Reels",
-      "titolo": "Il fenomeno microdrama: cosa c’è dietro il successo delle serie verticali? – Psicologia Digitale - State of Mind",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9vcFVvbGhoSEZJajB3RGgyVnNDT0JOWHFjUHk1ZUtPSHQ0S2dIaDV4NzNIWHpBOVA5WmY0X3FjOG1GbE13Q0FuenFTMW4wZzZob25ieDRFcjZ3ZmFHX1EwMS1rUGVEblJNRkM2OGpkUnNEWkJZ?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram Reels",
-      "titolo": "Hashtag Instagram più usati in Italia: lista per settore gennaio 2027 - Metricool",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xbXdaQzlVeHIyS2pleXg0a0VzbnNJZ3prdVVWWnZEUVVFaXprbVRpdEhwX3NWTmRhRDFwVThRY2NqcmhhUDA3SlVFblY5NldYNFowcDVydExzelFQYndr?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram creator (estero)",
-      "titolo": "How to Get More Views on Instagram Reels: A Creator Guide - The Hype Magazine",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUUk0eUQ2T1Uzc0x6MDBDQ0dNRFZRQXczQkNPR3NuZml0Q3lBOUR2N3BKNTJ0MFJwY3NwTlBTZGVNMzVmQUtEenU0LUxkZkNjcnhMZUgwNFgxbnY2ek9wVDRXdW1fcXVCc0wtUVZSejJXbS1ra19ONWpTT3pyaDNnbXFwaFJKYlVrTzJvMVBUcGR0bXBGWFJjMnRPZHBJbi1tY0E?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram creator (estero)",
-      "titolo": "Instagram Is Testing 90-Minute Long-Form Videos: What Does This Mean? - Metricool",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0ySC1uM19RM0JIbV9EWU00SV96YTc0QmNqWHE5cFdyOW04LXRmUEw5bjhyWU1KRUZPeVQzd1cwanlKb2hYSVllT01pMWZoenhQaUlvSmpzS19HX0d4?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram creator (estero)",
-      "titolo": "Reel Talk: Here Are the Best Times to Post on Instagram - Backstage",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTTJuUWVpY3BrQzFFSTVGOUNhT1V4UTctTk1hT1VKTmQtZy1ORDVtaTc4NXZVVmZicjJoVlA2Y3NJNG83MkdQVzd3c0hOcWZRdllzZ2xQa2h3djZFc2FINXlsV3pmSl9pTU5GUUlGT0pfVld2TXR6SVFONVZlR2RKQzFsMkFTMU0?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram creator (estero)",
-      "titolo": "Instagram Head Explains Why You Might Get a ‘Made With AI’ Label on Your Posts - PetaPixel",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQ1A4dnZCLTgzX29laEpuc3V3TmxHMkNxY01XdjlfMWVtMFF6ZWNUOTQyb180UzJLYzJHbHhLRkpFeXNoX2JIb2VWZ0Ztcm9LVFA1RGZZQ3E5SVJXYXBPY0VzaE0weklULTRsb244NDdyejJaQl9RUWc3YnZwRGNoTDhPdkVsS3NnV0wxM0F1aThjakhMQW5aUmNUM1NfZzlmUmFfMW9fUGpra0g1VTFj?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Instagram creator (estero)",
-      "titolo": "Social Throwback 2026: Instagram doubles down on AI, creators and teen safety - Social Samosa",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa2tvNzBNMGhqUnhXWTloZ0ZNbVpSR2tqLWstYm15Z21qREoyTFIxOGxOeG9ld05nSkoxcnpYUkZnT3FpcGRLTVI1eldfVUtvaWtSNXVNck5CMmY5NzFZOVpOVWxOM1JkQVk4WXIxTE5fRGZfcW1WXzlTTkw0bjJaNjJySzdqYnM5c01fVHh3dTAxV1U0TUNyYjdFbmE2TzFZa2lIYVllRWRVV1JlR2NUeGZDTG04R1VP?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Bookstagram",
-      "titolo": "Reading For Fun Again: How Moms Got Their Book Groove Back - Scary Mommy",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWMxWkdvQVNIRnBXX25pWE9hMHFqdzhlZExuS1prQng2WndvYXlJSnRLa1pxVFhBa09jR3B0SWpNU1FYa1FwVTVfeXlqMWdrdXh2RXhGaVpUTTVMSXdjcUdYRFJZVGJWeXV2TnlGZllGM3lMNHJqREFCSW1vMURTbzdXeHVZQjZOdWVuVUh4ZGtJN3dGaHhZ?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Bookstagram",
-      "titolo": "Holiday romance reading is having a serious moment - The Conversation",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbnRod1VEVFN1X1RadzE0WE9WWmE1dFljaXVLWnV3eFpDaEU1LXI1aUlRVXNVQlU0SEQycHg4Ql9XNGFRdmNJeG9WdmR2UHAtUHgxcDVOWGtMWEE0VDZvSzZ3QUZiVWNwVHVGRFdOdjFZZDdLbGZ5Zjd5Sy1YLWFSZnN5aEtVVUZwSTJvUnpB?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Bookstagram",
-      "titolo": "There's still time if you need a read. And if you already read them, how fast did you get through the trilogy? - Howl.link",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE41dERrdmFSa184SUhfdjQzMEZ1SDF2Zm1JMlZETm13b0tuYjg1VTR3cTNvUDMyZUFqUWNV?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Bookstagram",
-      "titolo": "The 30 New Books We Can't Wait to Read in 2024 - Reader's Digest",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBoWUVZWHVWRnd1c3hSMFdCNjNZazZXejcwdWtWRGNQcGx6RTFvcG9oc0h6NG82b2wwQnlBQmw5OUJleGE3N3ZNNElwVy12M0JnYnBmazNHRVpwZS1Rb083MEhwb1ZNYzBD?oc=5"
-    },
-    {
-      "fronte": "instagram",
-      "fonte": "News: Bookstagram",
-      "titolo": "Odyssey to Pride & Prejudice—2026 was the year of lit majors - ThePrint",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNb3JuWDc4VzUxRTFEX204MkxjSkNzTjRLVW1lbEdveVFCY211azJPSXVFUHFKdnVSbV9zWVEyQmdwcHRmOVRaRnhONy04TFd0OGlrUVdlM3A3V21hWnY3TlRTY1pKN1RxcUx5VHExN0xONFNLLXljallIMTd2NjM1SXQ2U3pXdFhGa0V1a1haNGJMRzB4QS1DcElCeTU1LXfSAaQBQVVfeXFMUERJOGlIN3F2S2V0ZTB4dG5WaGhsYW50MEFDbzFBbVZRZFlJMVN2MU1rWVl6bmctcUxacHNObkVZWkYzRWctYXJSVXFHc25sQ3pKMVNUNlNlT3JXblVMZ1ZDM3I3VnBRcVc0VDY4OE5rMVVIWElrc2lvTVZVeTYycHp5SGpPN0JVOUp1NWJwc2FpTFNJbklFRE5UR2Y4NGVXSVhoZzI?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok Italia",
-      "titolo": "Sei libri virali su BookTok da leggere a Natale senza pensare a esami o appunti - Skuola.net",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5TZURuLUNKN3dWUEFjZWRNUS1pRWNZc25YUHJfZHpnbEZzbFFTbjlFVU5BS2xUNjJhZkRQWVF0TW9pbjduWGdNRzdVZTJMaGlqSXJtdmVKRzRVUkNuMmNZZG5Oc1U2MVliajJSQzFwWQ?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok Italia",
-      "titolo": "Quanto vale BookTok, la community che ti consiglia i libri su TikTok - Money.it",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbDh4REtjdFVBZk8wN3FDb19UaEZvSFdNQnlMbHFCV3dSMWVOZ1RySlVSXzFROWRpM1lCRy1JZGNibE9jTnF2UUhrV3RzS0tEZjFXMHpYam1EcDluQTdySTJ6WmlMd3dfZW9tR3h2cDF6WkRYTlNEeF82X0czZF9VdG11bWlSdTc5cUtMMUFob2FaU3RSRVYtaDhLOVhadFJmbXhDNmg4N3hmT0o3UzZZ?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok Italia",
-      "titolo": "6 thriller virali su BookTok da leggere a Natale, da Freida McFadden a Holly Jackson - Skuola.net",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObGJKa3JuSXgxRkdlZ21taXJTOW5UQ0tYUWJ5bVBjQnowelBhQzFFckpqVGVta0drczZKcXZwYnExaV9MclBQaFhzQ29FYi03Znd5ZEVnS2d0VEhhM0RzNW1Sdm85MjljRjFlZDExZF9tMF9oYTU3Y0lYNDJNUVVzX2N1eUVGVWxrM3E4?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok Italia",
-      "titolo": "YouTube ha lanciato una nuova sezione interamente dedicata ai libri - Rivista Studio",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONzRjbkVhZFBwUTBFdTZ3ZTI3RjgzdVRJNDFUcEcxXzBvYndiWWlNRjRUOXBFeVkxZ3dzUnpvWXJnYWpEVmt2eEhYTEY2NG9iUHdSb2RJZkZxcnVlZlhwZVBvT0FpNjFJY21kWVJodUMwRTFzenBSQnc2UHV5MUYtY0gxRQ?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok Italia",
-      "titolo": "Da Kawaguchi a Nothomb: 3 romanzi brevi sotto le 200 pagine da finire tra Vigilia e Santo Stefano - Libreriamo",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBMVHRtNzZfRDFUZkJrVDM4YThKSlMyTElKajRIRFJyZlBIeHJMcWRVMzlsQ01pejlZR0dEc0huVldPVVRucGpkZFppdnlnOTItaE10X1Q5aFdRVHF1WnpFVVhuelRIM1dEYWh3?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok estero",
-      "titolo": "BookTok Has Changed One Element Of Publishing Forever - ScreenRant",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1ILVpIanlvd0xZQV8yMVdDOEhHZWNJM0M3UmxPRkZ6cThiRjJBVmhnUDgtQXE5d2xOdDBPejFkQ2ljUHJRanpVRHZMS0Z1a3RUU01LU3h3REFDRmltMXctbGY3aE5LZl9sNmtaZXVlQldEVy1zbWY2ajFrSlI?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok estero",
-      "titolo": "BookTok Comes To Temecula With 3 ACOTAR Midnight Release Parties - Patch",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZmR5NU9SanV6M0U3Q19ZdmpIWUg4c0ltdjNzUzk5UlBYY09Tb1Izb0M1ZHJKYTBVcHJBb3pPYVl4RFAwT3pKbnBSSEVpRTAzd3FzTHhLRURPVVpYQzN6V2o5QXI3NDJJTHdSd2dHVTBqWHNQemh5YjBmTzY4cEs0eFN5LXlLa2NZdTRQZzV5S3BndjR1aTZIWFVR0gG2AUFVX3lxTFBDRXp0N1ZzWE40QzFBWHIwZWd4RFRtR3NrODU4MDF1elVWNmI3dTVNZklma3haZHB6d0dGRnR4dWlLMkVxeDNwMFlVWkdCVHNISTdaV0hvaGFHclZTWkotQlA0TjI0cXFtZDdIdVpaRHZmcXJENU4yQXVQaFFOU0RwVE5HTXJ0TzFmWldqWHZtTUdtX3dPTktIaFFLUUlScjhFS3ZlUHVqcl80RC13RE9NM3hUN0tR?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok estero",
-      "titolo": "BookTok Breeds Bestsellers, Classics Find New Fans and More Predictions for 2027 Reading Trends - People.com",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5wSmR4TkNqOUVzdEtKSFQ4S0ZGS2tEWUhvZmRYTHJqYmI3NjdWNExKeDY0d2t0NE5VN2RaRFllSjlrX2I4ZmFSSzU3NkVsSkJfSUFfN2tGU1hHRDVLaEhNbnREMUF4bVpVTGRj?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok estero",
-      "titolo": "The #BookTok Boyfriends We’re *Obsessed* With - Cosmopolitan Middle East",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBHLVAyRFRpaWlYQnREdVJDVFYxX2JLem5DV3EtRWJqYzRkNXFCS0lKNVYySHNvQ0VNMDFfdmNDcmU2RTYxOXBaNTBOOW15X3gwV3U5RnJVci0xY05xQ2VIMEtXbXFOZjFxM2w4?oc=5"
-    },
-    {
-      "fronte": "tiktok",
-      "fonte": "News: BookTok estero",
-      "titolo": "Reading For Fun Again: How Moms Got Their Book Groove Back - Scary Mommy",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWMxWkdvQVNIRnBXX25pWE9hMHFqdzhlZExuS1prQng2WndvYXlJSnRLa1pxVFhBa09jR3B0SWpNU1FYa1FwVTVfeXlqMWdrdXh2RXhGaVpUTTVMSXdjcUdYRFJZVGJWeXV2TnlGZllGM3lMNHJqREFCSW1vMURTbzdXeHVZQjZOdWVuVUh4ZGtJN3dGaHhZ?oc=5"
-    },
-    {
-      "fronte": "reddit",
-      "fonte": "News: comunità di lettori su Reddit",
-      "titolo": "SrGrafo: Reddit Comic Creator's Story and Shopify Journey (2026) - Shopify South Africa - Shopify",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11OUNqcUpkNGduTmNJU2xfOVRPOFBETkd6RUkzNTZ2V28yX1VaaUFOX2ZMbGVWV0VuN0Jrd042RWFBZlRzLWRyR0tjYWNZYWFmWjdyTnRkSHVzdw?oc=5"
-    },
-    {
-      "fronte": "reddit",
-      "fonte": "News: comunità di lettori su Reddit",
-      "titolo": "Young Wellington entrepreneurs raise $2,250 for children's books by selling Squishy toys - WPTV",
-      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQbV8wNTkzTWZRODYzb1hBc1hlV01zbWlnNlpFRWlqb0hINHprSDgzczRMWUVSSkJoc2NLU2t6UVE5am1Ga1dlNmRtR1IzMVFrSEt0aE1LSjZmTkJpajVoRlJ1UEdZY1dSbEhwVHNYSnFkUnpkMUt2eVV4WTF0d2FiaHphcDZGTVllTUtaZnBKZ3ZrMTVldU1kWnhVOXEwcEpMY0JfNlJSb1ppc29uN2EtOVR2ckZDVEFuSnc0OXdteWtzdzFQMDljdkltSWVjVUN5blVlSWxnNzk0UXVPeHFtb0JoMUtZQllDQW9hV1R0TFBialNVNWFjd0g1aF9pZjFWV25zcGJn?oc=5"
-    },
-    {
-      "fronte": "reddit",
-      "fonte": "News: comunità di lettori su Reddit",
-      "titolo": "Everyone’s Talking About the New Harry Potter Series—Here’s What This Controversial Trip to Hogwarts Has in Store for Us - Reader's Digest",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNHItOTNRS1g0MFJQa05TTS0wYjEzVlZoa3FwUjBDRWNpOGxmaWpyakZJV2hqQV8tTUVPQUx4a0tZV3Y2aWUyS2pBMHZDbEp2VnJOdnpoQW9sSm5HNmxvWHhkTWNNanlFRlFuaVdDSTBSazhldWxWb0lfSWk0WUV5SQ?oc=5"
-    },
-    {
-      "fronte": "reddit",
-      "fonte": "News: comunità di lettori su Reddit",
-      "titolo": "I Built a Reddit Demand Radar. Then I Discovered the Hardest Part of Finding a Business Idea - Vocal",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTEM0VWI0X09iS3VmVUk4Zl9KODJrUDVYTno1VG05MUIzOHh1SUhRZEJiLWNwTXBuelBLRkx0TzZnVThwcmVUemF3VGw5c25pUVdOb25LbFpVY0xKWnZiMGFGa3dOcnlOaHI2QU4xSmxuRGVWZEFENGk1SjIzOW9KLW9uOWtTajBSWGt4eVNDMThFTFRiYkp5cENJdGlBOXk3RWhvWHQxTjZOZUNTVnctU09JVS1LdTdOT1hJ?oc=5"
-    },
-    {
-      "fronte": "reddit",
-      "fonte": "News: comunità di lettori su Reddit",
-      "titolo": "What If Frankenstein’s Monster Was Beautiful? - Ginger Nuts of Horror",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1YYjBKcVU0VGNEdF95ejl3cE9YZk45R0FCd05HdU1kVFl6RlNJQzZjc1gxak1CbDlQakFhN1RoZHZrMmJ6RWlXM0psZU54aTQybU85Y1REQktDTDY3MVVFdE5ndEp1dw?oc=5"
+      "fronte": "google_trends",
+      "fonte": "Google Trends Italia",
+      "titolo": "yildiz (Yildiz non è incedibile! Il Psg prepara 80 milioni, la Juve ne vuole 100. Decide Elkann; Forbidden Fruit: Lo stress di Yildiz Video)",
+      "url": "https://www.gazzetta.it/Calcio/Calciomercato/Juventus/27-12-2026/calciomercato-juve-yildiz-non-e-piu-incedibile-il-psg-prepara-80-milioni.shtml"
     },
     {
       "fronte": "google_trends",
       "fonte": "Google Trends Italia",
-      "titolo": "gas naturale liquefatto (Ft, gli Usa pronti a vendere 45 miliardi di dollari di Gnl all'Ue (2); Mosca e Wasginton trattano, l'Europa rischia)",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/ft-gli-usa-pronti-a-vendere-45-miliardi-di-dollari-di-gnl-allue-2_a8612f66-6474-4402-ade7-0eb5f4a3dc71.html"
+      "titolo": "andré-frank anguissa (L’OM pourrait retrouver un joueur vendu 30 millions d’euros; Zambo Anguissa disponible dès janvier ?)",
+      "url": "https://www.football365.fr/lom-pourrait-retrouver-un-joueur-vendu-30-millions-deuros-10335421.html"
     },
     {
       "fronte": "google_trends",
       "fonte": "Google Trends Italia",
-      "titolo": "l'unione sarda (Padre, madre e figlio di 8 anni morti intossicati nel Cagliaritano; Cagliari, incendio in un’abitazione: muoiono padre, madre e figlio di 8 anni)",
-      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/12/26/padre-madre-e-figlio-di-8-anni-morti-intossicati-nel-cagliaritano_8839a765-3e80-47c6-a22e-9856f0753d61.html"
+      "titolo": "inchiesta (Archivio degli 007, il segreto di Stato può bloccare l’inchiesta; I fondi riservati, Caputi e Giambruno: Parente e la delega in bianco a Del Deo)",
+      "url": "https://www.repubblica.it/cronaca/2026/12/27/news/archivio_degli_007_il_segreto_di_stato_puo_bloccare_l_inchiesta-425827669/"
     },
     {
       "fronte": "google_trends",
       "fonte": "Google Trends Italia",
-      "titolo": "serie televisiva (Perché un nuovo Harry Potter? Abbiamo visto i primi episodi della serie HBO: il confronto con i film regge, e la magia c'è ancora; Le minacce di morte all'attore (nero) che interpreta Piton e l'assenza di J.K. Rowling: il nuovo «Harry Potter» tra revival e polemiche)",
-      "url": "https://www.vanityfair.it/article/harry-potter-serie-hbo-confronto-film-recensione"
+      "titolo": "sci alpino oggi (Von Allmen il più veloce nella prima prova di Bormio, Franzoni buon 3/o: “Farò tutto il possibile per esserci”; Sci: Bormio chiude il 2026, Paris e Franzoni a caccia di gloria)",
+      "url": "https://www.fisi.org/von-allmen-il-piu-veloce-nella-prima-prova-di-bormio-franzoni-buon-3-o-faro-tutto-il-possibile-per-esserci/"
     },
     {
       "fronte": "google_trends",
       "fonte": "Google Trends Italia",
-      "titolo": "giornalista (Conte avvocato, Tajani giornalista, Calderoli medico: ecco i lavori dei politici prima di essere eletti a Montecitorio; Ranucci prosciolto dall'Odg: cadono le accuse sulle stagiste)",
-      "url": "https://www.affaritaliani.it/politica/conte-avvocato-tajani-giornalista-calderoli-medico-ecco-i-lavori-dei-politici-prima-di-essere-eletti-a-montecitorio.html"
+      "titolo": "notts county football club (Notts County 2-0 Cambridge United: League One match report; Forget the Puskas, we've just seen the funniest goal of 2026)",
+      "url": "https://www.bbc.com/sport/football/live/c6800re4l18jt"
     },
     {
-      "fronte": "google_trends",
-      "fonte": "Google Trends Italia",
-      "titolo": "federica brignone (L'annuncio dell'ultima gara di Federica Brignone: «Vi aspetto tutti a Cortina il 17 gennaio con il SuperG; Nadine Trocker precede Platino e Bieler in Val Pusteria; Seppi a segno sull’Alpe Cermis)",
-      "url": "https://video.corriere.it/sport/l-annuncio-dell-ultima-gara-di-federica-brignone-vi-aspetto-tutti-a-cortina-il-17-gennaio-con-il-superg/a5adfcf4-5e48-45ba-9f14-85a64c4ffxlk"
+      "fronte": "editoria",
+      "fonte": "Il Libraio",
+      "titolo": "In anteprima 55 libri d’esordio italiani di cui si parlerà nel 2027",
+      "url": "https://www.illibraio.it/news/editoria/scrittrici-scrittori-esordienti-2027-1513371/"
     },
     {
       "fronte": "editoria",
@@ -459,18 +285,8 @@
       "fonte": "Il Libraio",
       "titolo": "Frasi sulla neve, alcune tra le più belle tratte dalla letteratura",
       "url": "https://www.illibraio.it/news/storie/frasi-sulla-neve-1463491/"
-    },
-    {
-      "fronte": "editoria",
-      "fonte": "Il Libraio",
-      "titolo": "Auguri di Natale letterari: tante idee per i vostri biglietti",
-      "url": "https://www.illibraio.it/news/storie/auguri-di-natale-letterari-1412933/"
     }
   ],
-  "modello": "gemini-3.5-flash-lite",
-  "errori_modello": [
-    "gemini-3.8-flash #1: HTTP 503",
-    "gemini-3.8-flash #2: TimeoutError",
-    "gemini-3.8-flash #3: HTTP 503"
-  ]
+  "modello": "gemini-3.8-flash",
+  "errori_modello": []
 }
